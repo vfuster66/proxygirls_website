@@ -36,21 +36,14 @@ jobs:
       - run: npm ci
       - name: Contrôles (format, lint, PHP, audit, types, build)
         run: npm run verify
-      # Le serveur FTP d'o2switch n'envoie pas son certificat intermédiaire Let's Encrypt.
-      # On le télécharge à l'adresse indiquée dans le certificat (AIA) et on l'ajoute aux
-      # autorités connues de Node. La chaîne reste vérifiée jusqu'à une racine de confiance :
-      # un intermédiaire falsifié ne serait signé par aucune racine et serait refusé.
-      - name: Certificat intermédiaire du serveur FTP
+      # Le serveur FTP d'o2switch n'envoie que son propre certificat : on complète la chaîne
+      # (détails et garde-fous dans scripts/ftp-ca-chain.sh).
+      - name: Chaîne de certificats du serveur FTP
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
         run: |
-          url=$(openssl s_client -connect "$FTP_HOST:21" -starttls ftp </dev/null 2>/dev/null \
-            | openssl x509 -noout -ext authorityInfoAccess \
-            | sed -n 's/.*CA Issuers - URI:\(.*\)/\1/p' | head -1)
-          test -n "$url"
-          curl -fsS "$url" | openssl x509 -inform der -out "$RUNNER_TEMP/ftp-intermediate.pem"
-          openssl x509 -in "$RUNNER_TEMP/ftp-intermediate.pem" -noout -subject -issuer
-          echo "NODE_EXTRA_CA_CERTS=$RUNNER_TEMP/ftp-intermediate.pem" >> "$GITHUB_ENV"
+          scripts/ftp-ca-chain.sh "$FTP_HOST" "$RUNNER_TEMP/ftp-chain.pem"
+          echo "NODE_EXTRA_CA_CERTS=$RUNNER_TEMP/ftp-chain.pem" >> "$GITHUB_ENV"
       - name: Déploiement FTPS
         env:
           FTP_TLS_NAME: arancia.o2switch.net
