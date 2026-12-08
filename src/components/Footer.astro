@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logoWhite from '../assets/brand/logo-white.png';
+import badgeBp from '../assets/partners/badge_bp.webp';
 import { SITE, NAV } from '../data/site';
 const year = new Date().getFullYear();
 const explore = NAV.filter((l) => l.href !== '/contact/');
@@ -40,6 +41,13 @@ const title = 'mb-4 text-[13px] tracking-[.22em] text-mist uppercase';
         <li class="pt-1 text-haze/80">Perpignan · Pyrénées-Orientales</li>
       </ul>
     </div>
+  </div>
+
+  <div class="relative mx-auto flex max-w-[1180px] justify-end px-5 pb-8 sm:px-8">
+    <a href="/nos-actions/#budget" class="group flex items-center gap-4 no-underline" aria-label="Lauréate du Budget participatif de la Région Occitanie : en savoir plus">
+      <span class="text-right text-[13px] leading-snug tracking-[.18em] text-mist uppercase">Avec le soutien de<br /><span class="text-haze/90 group-hover:text-ice">la Région Occitanie</span></span>
+      <Image src={badgeBp} alt="" width={200} class="h-auto w-[150px] rounded-2xl bg-white p-2.5 shadow-[0_12px_30px_rgb(0_0_0/.3)] transition-transform group-hover:-translate-y-0.5 sm:w-[180px]" />
+    </a>
   </div>
 
   <div class="relative border-t border-ice/10">
