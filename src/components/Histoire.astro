@@ -1,4 +1,6 @@
 ---
+interface Props { num: string }
+const { num } = Astro.props;
 import { Image } from 'astro:assets';
 import logo42 from '../assets/brand/logo-42-perpignan.png';
 import badge from '../assets/partners/badge_bp.webp';
@@ -24,7 +26,7 @@ const founders = [
       ))}
     </ul>
     <div class="reveal order-1 lg:order-2">
-      <Eyebrow class="text-plum">09 · Notre histoire</Eyebrow>
+      <Eyebrow class="text-plum">{num} · Notre histoire</Eyebrow>
       <h2 id="histoire-title" class="mt-5 mb-6 text-4xl leading-[1.05] sm:text-[54px]">D'un aéroport et d'un atelier Apple au code.</h2>
       <p class="mb-4 text-xl text-soft">Nous nous sommes rencontrées à 42 Perpignan, une école sans cours magistraux où l'on apprend en faisant. Après trois ans à travailler ensemble, nous avons fondé l'agence <a href={SITE.eviedev} class="text-navy underline underline-offset-4">EVie Dev</a>.</p>
       <blockquote class="mt-7 border-l-2 border-mist pl-6 text-2xl leading-snug text-plum sm:text-[28px]">« Le syndrome de l'imposteur, nous l'avons connu. C'est aussi pour cela que ProxyGirl's existe. »</blockquote>
@@ -35,6 +37,7 @@ const founders = [
         <li><Image src={bpce} alt="BPCE Systèmes d'Information" height={88} class="h-11 w-auto rounded-md" /></li>
         <li><Image src={webedia} alt="Webedia" height={72} class="h-9 w-auto rounded-md" /></li>
       </ul>
+      <a href="#contact" data-sujet="partenariat" class="mt-8 inline-flex items-center gap-2 py-2 text-lg text-navy underline underline-offset-4">Votre entreprise veut s'engager ? Devenez partenaire <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>

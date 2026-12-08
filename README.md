@@ -23,8 +23,13 @@ npm run preview   # sert dist/ en local
 | Textes généraux, liens, réseaux, HelloAsso, Espace bureau | `src/data/site.ts` |
 | Les 4 axes et la feuille de route | `src/data/site.ts` (`AXES`, `ROADMAP`) |
 | Catalogue des ateliers | `src/content/ateliers.json` |
+| Agenda (prochains rendez-vous) | `src/content/agenda.json` (section masquée tant qu'il est vide, dates passées masquées) |
+| Témoignages | `src/content/temoignages.json` (section masquée tant qu'il est vide) |
+| Questions fréquentes | `src/data/faq.ts` |
+| Menu (en-tête et pied de page) | `src/data/site.ts` (`NAV`) |
 | Portraits des pionnières | `src/content/pionnieres/*.md` |
-| Sections de la page d'accueil | `src/components/*.astro` |
+| Pages | `src/pages/` : accueil, `ateliers`, `nos-actions`, `association`, `pionnieres/`, `contact/`, `mentions-legales` |
+| Sections | `src/components/*.astro` (numérotation automatique par page) |
 | Couleurs et typo de la charte | `src/styles/global.css` (`@theme`) |
 
 Chaque pionnière a un champ `mois` (1 à 12) : c'est la « femme du mois » affichée sur l'accueil ce mois-là. Le site se reconstruit automatiquement le 1er de chaque mois pour la mettre à jour.

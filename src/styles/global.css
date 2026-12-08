@@ -243,6 +243,11 @@
   .hand-bg {
     background-size: auto 82%;
     background-repeat: no-repeat;
+    /* Cadre de la hauteur du hero, centré : la main a exactement la même taille en haut et en bas de page */
+    inset: auto 0;
+    top: 50%;
+    height: max(100svh, 640px);
+    translate: 0 -50%;
   }
   .hand-right {
     background-position: right -4% center;

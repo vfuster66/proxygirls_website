@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import barcelone from '../assets/events/barcelone.webp';
+import francebleu from '../assets/events/francebleu2.webp';
+import badge from '../assets/partners/badge_bp.webp';
+interface Props { num: string }
+const { num } = Astro.props;
+const cards = [
+  { href: '/ateliers/', kicker: '12 ateliers · 3 niveaux', title: 'Le catalogue des ateliers', text: "Du premier smartphone à son propre assistant IA, et les prochains rendez-vous.", img: francebleu },
+  { href: '/nos-actions/', kicker: 'Déjà fait', title: 'Nos actions', text: 'Barcelone, France Bleu, BPCE-SI, Webedia, le budget participatif et la suite.', img: barcelone },
+  { href: '/association/', kicker: 'Qui sommes-nous', title: "L'association", text: 'Notre histoire, nos partenaires et les réponses à vos questions.', img: badge },
+];
+---
+<section class="on-light bg-paper px-5 py-24 text-navy sm:px-[6%] sm:py-32" aria-labelledby="decouvrir-title">
+  <div class="mx-auto max-w-[1180px]">
+    <Eyebrow class="reveal text-plum">{num} · Pour aller plus loin</Eyebrow>
+    <h2 id="decouvrir-title" class="reveal mt-5 mb-12 max-w-[760px] text-4xl leading-[1.04] sm:text-[64px]">Tout ProxyGirl's, en trois portes.</h2>
+    <ul class="grid gap-5 md:grid-cols-3">
+      {cards.map((c) => (
+        <li class="reveal">
+          <a href={c.href} class="lift group flex h-full flex-col overflow-hidden rounded-[28px] bg-snow text-navy no-underline shadow-[0_20px_50px_rgb(35_46_84/.12)]">
+            <Image src={c.img} alt="" width={640} class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+            <span class="flex flex-1 flex-col gap-2 p-7">
+              <span class="text-[13px] tracking-[.2em] text-plum uppercase">{c.kicker}</span>
+              <span class="text-3xl leading-tight">{c.title}</span>
+              <span class="text-soft">{c.text}</span>
+              <span class="mt-auto pt-3 text-navy underline underline-offset-4">Découvrir <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

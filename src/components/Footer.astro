@@ -1,15 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import logoWhite from '../assets/brand/logo-white.png';
-import { SITE } from '../data/site';
+import { SITE, NAV } from '../data/site';
 const year = new Date().getFullYear();
-const explore = [
-  { href: '/pionnieres/', label: 'Les pionnières' },
-  { href: '/#axes', label: 'Nos actions' },
-  { href: '/#ateliers', label: 'Ateliers' },
-  { href: '/#realisations', label: 'Réalisations' },
-  { href: '/#histoire', label: 'Notre histoire' },
-];
+const explore = NAV.filter((l) => l.href !== '/contact/');
 const link = 'inline-block py-1.5 text-haze no-underline transition-colors hover:text-ice hover:underline underline-offset-4';
 const title = 'mb-4 text-[13px] tracking-[.22em] text-mist uppercase';
 ---
@@ -42,7 +36,7 @@ const title = 'mb-4 text-[13px] tracking-[.22em] text-mist uppercase';
       <p class={title}>Contact</p>
       <ul class="space-y-0.5">
         <li><a href={`mailto:${SITE.email}`} class={link}>{SITE.email}</a></li>
-        <li><a href="/#contact" class={link}>Formulaire de contact</a></li>
+        <li><a href="/contact/" class={link}>Formulaire de contact</a></li>
         <li class="pt-1 text-haze/80">Perpignan · Pyrénées-Orientales</li>
       </ul>
     </div>

@@ -1,0 +1,17 @@
+---
+import Eyebrow from './Eyebrow.astro';
+interface Props { eyebrow: string; title: string; intro?: string }
+const { eyebrow, title, intro } = Astro.props;
+---
+<section class="relative overflow-hidden bg-night px-5 pt-14 pb-20 text-snow sm:px-[6%] sm:pt-20 sm:pb-24">
+  <div class="pointer-events-none absolute -top-40 -right-40 size-[560px] rounded-full bg-[radial-gradient(circle,rgb(157_197_208/.35),transparent_65%)]" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-[1180px]">
+    <nav aria-label="Fil d'Ariane" class="mb-8 text-sm text-mist">
+      <a href="/" class="inline-block py-2 underline underline-offset-4">Accueil</a>
+      <span aria-hidden="true"> / </span><span aria-current="page">{eyebrow}</span>
+    </nav>
+    <Eyebrow class="fade-in text-ice">{eyebrow}</Eyebrow>
+    <h1 class="mt-5 max-w-[900px] text-5xl leading-[1.02] sm:text-[76px]">{title}</h1>
+    {intro && <p class="mt-6 max-w-[640px] text-xl text-haze">{intro}</p>}
+  </div>
+</section>

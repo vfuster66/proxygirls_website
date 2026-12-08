@@ -27,4 +27,34 @@ const ateliers = defineCollection({
   }),
 });
 
-export const collections = { pionnieres, ateliers };
+/**
+ * Agenda : prochains rendez-vous. Les dates passées sont masquées au build.
+ * Exemple : { "id": "cyberdeck-1", "date": "2027-01-21", "heure": "14 h", "titre": "TP Cyberdeck",
+ *             "lieu": "Lycée Arago, Perpignan", "axe": "Junior", "inscription": "https://…" }
+ */
+const agenda = defineCollection({
+  loader: file('./src/content/agenda.json'),
+  schema: z.object({
+    date: z.coerce.date(),
+    heure: z.string().optional(),
+    titre: z.string(),
+    lieu: z.string(),
+    axe: z.enum(['Junior', 'Solidarité', 'Carrière', 'Lab']).optional(),
+    inscription: z.url().optional(),
+  }),
+});
+
+/**
+ * Témoignages. Exemple : { "id": "lea", "citation": "…", "prenom": "Léa", "parcours": "Reconversion, 2025" }
+ * La section n'apparaît que s'il y en a au moins un.
+ */
+const temoignages = defineCollection({
+  loader: file('./src/content/temoignages.json'),
+  schema: z.object({
+    citation: z.string().max(280),
+    prenom: z.string(),
+    parcours: z.string(),
+  }),
+});
+
+export const collections = { pionnieres, ateliers, agenda, temoignages };

@@ -1,4 +1,6 @@
 ---
+interface Props { num: string }
+const { num } = Astro.props;
 import Eyebrow from './Eyebrow.astro';
 import { AXES } from '../data/site';
 ---
@@ -6,7 +8,7 @@ import { AXES } from '../data/site';
   <div class="mx-auto max-w-[1180px]">
     <div class="reveal mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
       <div>
-        <Eyebrow class="text-ice">04 · Nos actions</Eyebrow>
+        <Eyebrow class="text-ice">{num} · Nos quatre axes</Eyebrow>
         <h2 id="axes-title" class="mt-5 max-w-[760px] text-4xl leading-[1.04] sm:text-[64px]">Quatre axes, pour chaque âge et chaque parcours.</h2>
       </div>
       <p class="max-w-[340px] text-haze">Choisissez un axe pour découvrir à qui il s'adresse et ce qui arrive en 2027.</p>
@@ -49,7 +51,7 @@ import { AXES } from '../data/site';
           </ul>
           <div class="mt-auto flex flex-wrap items-baseline justify-between gap-3 border-t border-ice/25 pt-6">
             <p><span class="block text-[13px] tracking-[.2em] text-mist uppercase">En 2027 · {a.when}</span><span class="text-2xl">{a.action}</span></p>
-            <a href="#ateliers" class="text-ice underline-offset-4 hover:underline">Voir les ateliers <span aria-hidden="true">→</span></a>
+            <a href="/ateliers/#ateliers" class="text-ice underline-offset-4 hover:underline">Voir les ateliers <span aria-hidden="true">→</span></a>
           </div>
         </div>
       ))}

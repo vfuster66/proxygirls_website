@@ -1,18 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import logoWhite from '../assets/brand/logo-white.png';
-import { SITE } from '../data/site';
+import { SITE, NAV } from '../data/site';
 
 interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
-const links = [
-  { href: '/pionnieres/', label: 'Pionnières' },
-  { href: '/#axes', label: 'Nos actions' },
-  { href: '/#ateliers', label: 'Ateliers' },
-  { href: '/#realisations', label: 'Réalisations' },
-  { href: '/#histoire', label: 'Notre histoire' },
-  { href: '/#contact', label: 'Contact' },
-];
+const links = NAV;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
 <header class:list={['z-30 w-full', overlay ? 'absolute inset-x-0 top-0' : 'relative bg-night']}>
   <div class="px-4 pt-4 sm:px-[4.5%] sm:pt-6">
@@ -21,7 +16,7 @@ const links = [
         <Image src={logoWhite} alt="" width={160} class="h-8 w-auto sm:h-10" loading="eager" />
       </a>
       <nav aria-label="Navigation principale" class="hidden items-center gap-6 text-[15px] tracking-wide lg:flex">
-        {links.map((l) => <a href={l.href} class="text-haze no-underline transition-colors hover:text-ice">{l.label}</a>)}
+        {links.map((l) => <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined} class="text-haze no-underline transition-colors hover:text-ice aria-[current=page]:text-ice aria-[current=page]:underline aria-[current=page]:underline-offset-8">{l.label}</a>)}
         <a href={SITE.helloasso} class="btn btn-ice !min-h-11 !px-6 !py-2 !text-base">Adhérer</a>
       </nav>
       <button
@@ -41,7 +36,7 @@ const links = [
     <nav id="menu-mobile" aria-label="Menu" class="glass mt-2 hidden rounded-3xl p-4 lg:hidden" data-menu>
       <ul class="flex flex-col">
         {links.map((l) => (
-          <li><a href={l.href} class="block rounded-xl px-3 py-3 text-lg text-snow no-underline hover:bg-ice/10">{l.label}</a></li>
+          <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined} class="block rounded-xl px-3 py-3 text-lg text-snow no-underline hover:bg-ice/10 aria-[current=page]:bg-ice/10">{l.label}</a></li>
         ))}
       </ul>
       <a href={SITE.helloasso} class="btn btn-ice mt-3 w-full">Adhérer sur HelloAsso</a>

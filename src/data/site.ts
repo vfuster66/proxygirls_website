@@ -14,6 +14,15 @@ export const SITE = {
   ],
 } as const;
 
+/** Navigation principale (en-tête et pied de page). */
+export const NAV = [
+  { href: '/ateliers/', label: 'Ateliers' },
+  { href: '/nos-actions/', label: 'Nos actions' },
+  { href: '/pionnieres/', label: 'Pionnières' },
+  { href: '/association/', label: "L'association" },
+  { href: '/contact/', label: 'Contact' },
+] as const;
+
 export const AXES = [
   {
     id: 'junior',

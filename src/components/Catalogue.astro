@@ -1,4 +1,6 @@
 ---
+interface Props { num: string }
+const { num } = Astro.props;
 import { getCollection } from 'astro:content';
 import Eyebrow from './Eyebrow.astro';
 const ateliers = await getCollection('ateliers');
@@ -8,7 +10,7 @@ const filters = ['Tous', 'Junior', 'Solidarité', 'Carrière', 'Lab'];
   <div class="mx-auto max-w-[1180px]" data-catalogue>
     <div class="reveal mb-10 flex flex-wrap items-end justify-between gap-6">
       <div>
-        <Eyebrow class="text-mist">05 · Le catalogue</Eyebrow>
+        <Eyebrow class="text-mist">{num} · Le catalogue</Eyebrow>
         <h2 id="ateliers-title" class="mt-5 max-w-[760px] text-4xl leading-[1.04] sm:text-[64px]">{ateliers.length} ateliers, chacun en 3 niveaux.</h2>
       </div>
       <p class="max-w-[360px] text-haze">Du premier smartphone à son propre assistant IA : chaque atelier s'adapte au niveau du groupe.</p>
@@ -40,7 +42,7 @@ const filters = ['Tous', 'Junior', 'Solidarité', 'Carrière', 'Lab'];
     </ul>
 
     <div class="mt-10 flex flex-wrap items-center gap-4">
-      <a class="btn btn-ice" href="/?sujet=organiser#contact">Organiser un atelier chez vous <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ice" href="#contact" data-sujet="organiser">Organiser un atelier chez vous <span aria-hidden="true">→</span></a>
       <p class="text-[17px] text-haze">Écoles, associations, centres sociaux, entreprises.</p>
     </div>
   </div>

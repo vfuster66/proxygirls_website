@@ -1,13 +1,16 @@
 ---
+interface Props { num: string }
+const { num } = Astro.props;
 import { getImage } from 'astro:assets';
 import hand from '../assets/brand/hand-right.jpg';
 import Eyebrow from './Eyebrow.astro';
+import ContactForm from './ContactForm.astro';
 import { SITE } from '../data/site';
 const bg = await getImage({ src: hand, format: 'webp', width: 1600, quality: 80 });
 const options = [
   { kicker: "Je m'engage", label: 'Adhérer sur HelloAsso', href: SITE.helloasso, strong: true },
-  { kicker: 'Je découvre', label: 'Participer à un atelier', href: '/?sujet=atelier#contact' },
-  { kicker: 'Je soutiens', label: 'Devenir partenaire', href: '/?sujet=partenariat#contact' },
+  { kicker: 'Je découvre', label: 'Participer à un atelier', href: '#contact', sujet: 'atelier' },
+  { kicker: 'Je soutiens', label: 'Devenir partenaire', href: '#contact', sujet: 'partenariat' },
 ];
 ---
 <section id="rejoindre" class="relative isolate scroll-mt-6 overflow-hidden bg-night" aria-labelledby="contact-title">
@@ -18,12 +21,12 @@ const options = [
   <div class="absolute inset-0 -z-10 bg-[linear-gradient(262deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.92)_55%,rgb(35_46_84/.55)_100%),linear-gradient(180deg,#1b2346_0%,rgb(27_35_70/0)_18%)] md:bg-[linear-gradient(262deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.88)_40%,rgb(35_46_84/.2)_66%,rgb(35_46_84/0)_80%),linear-gradient(180deg,#1b2346_0%,rgb(27_35_70/0)_18%)]" aria-hidden="true"></div>
   <div class="flex justify-end px-5 pt-32 pb-24 sm:px-[6%] sm:pt-40 sm:pb-32">
     <div class="flex w-full max-w-[640px] flex-col gap-5">
-      <Eyebrow class="reveal text-ice">11 · Nous rejoindre</Eyebrow>
+      <Eyebrow class="reveal text-ice">{num} · Nous rejoindre</Eyebrow>
       <h2 id="contact-title" class="reveal text-5xl leading-[.98] sm:text-[84px]">Tendez la main, <span class="glow-text">on la prend.</span></h2>
       <ul class="mt-5 flex flex-col gap-3.5">
         {options.map((o) => (
           <li class="reveal">
-            <a href={o.href} class:list={['glass lift flex items-center justify-between gap-4 rounded-3xl px-6 py-5 text-snow no-underline sm:px-7 sm:py-6', o.strong && '!border-ice/70 !bg-ice/15']}>
+            <a href={o.href} data-sujet={o.sujet} class:list={['glass lift flex items-center justify-between gap-4 rounded-3xl px-6 py-5 text-snow no-underline sm:px-7 sm:py-6', o.strong && '!border-ice/70 !bg-ice/15']}>
               <span>
                 <span class:list={['block text-[13px] tracking-[.2em] uppercase', o.strong ? 'text-ice' : 'text-mist']}>{o.kicker}</span>
                 <span class="text-2xl sm:text-[26px]">{o.label}</span>
@@ -37,6 +40,9 @@ const options = [
         <a href={`mailto:${SITE.email}`} class="inline-block py-2 text-snow underline underline-offset-4 hover:text-ice">{SITE.email}</a>
         {SITE.socials.map((s) => <><span aria-hidden="true">·</span><a href={s.href} class="inline-block py-2 text-haze underline-offset-4 hover:text-ice hover:underline" rel="noopener">{s.label}</a></>)}
       </p>
+      <div class="reveal mt-8">
+        <ContactForm embedded headingLevel="h3" />
+      </div>
     </div>
   </div>
 </section>

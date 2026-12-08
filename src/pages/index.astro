@@ -5,15 +5,13 @@ import Ribbon from '../components/Ribbon.astro';
 import Manifeste from '../components/Manifeste.astro';
 import Constat from '../components/Constat.astro';
 import Axes from '../components/Axes.astro';
-import Catalogue from '../components/Catalogue.astro';
-import Realisations from '../components/Realisations.astro';
-import Roadmap from '../components/Roadmap.astro';
-import Budget from '../components/Budget.astro';
 import Pionnieres from '../components/Pionnieres.astro';
-import Histoire from '../components/Histoire.astro';
-import ContactForm from '../components/ContactForm.astro';
+import Decouvrir from '../components/Decouvrir.astro';
 import Rejoindre from '../components/Rejoindre.astro';
 import { SITE } from '../data/site';
+
+const order = ['manifeste', 'constat', 'pionnieres', 'axes', 'decouvrir', 'rejoindre'];
+const n = (id: string) => String(order.indexOf(id) + 1).padStart(2, '0');
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -32,15 +30,10 @@ const jsonLd = {
 <Base overlayHeader jsonLd={jsonLd}>
   <Hero />
   <Ribbon />
-  <Manifeste />
-  <Constat />
-  <Pionnieres />
-  <Axes />
-  <Catalogue />
-  <Realisations />
-  <Roadmap />
-  <Budget />
-  <Histoire />
-  <ContactForm num="10" />
-  <Rejoindre />
+  <Manifeste num={n('manifeste')} />
+  <Constat num={n('constat')} />
+  <Pionnieres num={n('pionnieres')} />
+  <Axes num={n('axes')} />
+  <Decouvrir num={n('decouvrir')} />
+  <Rejoindre num={n('rejoindre')} />
 </Base>

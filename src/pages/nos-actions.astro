@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Realisations from '../components/Realisations.astro';
+import Temoignages from '../components/Temoignages.astro';
+import Budget from '../components/Budget.astro';
+import Roadmap from '../components/Roadmap.astro';
+import Rejoindre from '../components/Rejoindre.astro';
+
+const temoignages = await getCollection('temoignages');
+const order = ['realisations', temoignages.length && 'temoignages', 'budget', 'roadmap', 'rejoindre'].filter(Boolean);
+const n = (id: string) => String(order.indexOf(id) + 1).padStart(2, '0');
+---
+<Base title="Nos actions" description="Rencontres à 42 Barcelona, France Bleu Roussillon, visites de BPCE-SI et Webedia, Budget participatif de la Région Occitanie : ce que ProxyGirl's a déjà fait et prépare pour 2027.">
+  <PageHeader eyebrow="Nos actions" title="Ce qu'on a fait, ce qui arrive." intro="Rencontres, visites, radio, budget participatif : on va là où le numérique se fait, et on emmène les femmes avec nous." />
+  <Realisations num={n('realisations')} />
+  {temoignages.length > 0 && <Temoignages num={n('temoignages')} items={temoignages} />}
+  <Budget num={n('budget')} />
+  <Roadmap num={n('roadmap')} />
+  <Rejoindre num={n('rejoindre')} />
+</Base>
