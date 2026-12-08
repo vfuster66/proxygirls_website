@@ -35,9 +35,9 @@ const featured = all.find((p) => p.data.mois === month) ?? all[0];
             >
               <div class="relative">
                 <Image src={p.data.image} alt={`Portrait de ${p.data.name}`} width={520} class="block aspect-[4/5] w-full rounded-[28px] object-cover shadow-[0_30px_70px_rgb(35_46_84/.25)]" />
-                {isFeatured && <span class="absolute top-3.5 left-3.5 rounded-full bg-navy px-3.5 py-2 text-xs tracking-[.16em] text-ice uppercase">Femme du mois · {monthName}</span>}
               </div>
               <div class="flex flex-col gap-3.5 pb-2">
+                {isFeatured && <p class="self-start rounded-full bg-navy px-3.5 py-2 text-xs tracking-[.16em] text-ice uppercase">Femme du mois · {monthName}</p>}
                 <p class="text-[13px] tracking-[.2em] text-plum uppercase">{p.data.years}</p>
                 <h3 class="text-4xl leading-none sm:text-[44px]">{p.data.name}</h3>
                 <p class="text-lg text-soft">{p.data.bio}</p>
