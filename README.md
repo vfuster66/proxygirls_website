@@ -7,7 +7,7 @@ Site conçu et développé par EVie Dev.
 
 ## Démarrer
 
-Node 22.12 ou plus.
+Node 22.23.4 ou plus (24 recommandé, voir `.nvmrc`).
 
 ```bash
 npm install
