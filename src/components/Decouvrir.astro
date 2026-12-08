@@ -1,9 +1,5 @@
 ---
 import Eyebrow from './Eyebrow.astro';
-interface Props {
-  num: string;
-}
-const { num } = Astro.props;
 // Pas de photo : chaque porte a son visuel graphique, dans les dégradés de la charte.
 const cards = [
   {
@@ -33,9 +29,12 @@ const cards = [
 ];
 ---
 
-<section class="on-light bg-mist px-5 py-24 text-navy sm:px-[6%] sm:py-32" aria-labelledby="decouvrir-title">
+<section
+  class="on-light hidden bg-mist px-5 py-24 text-navy sm:px-[6%] sm:py-32 md:block"
+  aria-labelledby="decouvrir-title"
+>
   <div class="mx-auto max-w-[1180px]">
-    <Eyebrow class="reveal text-plum">{num} · Pour aller plus loin</Eyebrow>
+    <Eyebrow class="reveal text-plum">Pour aller plus loin</Eyebrow>
     <h2 id="decouvrir-title" class="reveal mt-5 mb-12 max-w-[760px] text-4xl leading-[1.04] sm:text-[64px]">
       Tout ProxyGirl's, en trois portes.
     </h2>
