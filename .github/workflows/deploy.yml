@@ -8,13 +8,13 @@
 
 name: Déploiement o2switch
 
-# Déploiement automatique désactivé pour l'instant : lancement manuel uniquement.
-# Pour le réactiver, décommenter push et schedule.
+# Déploiement automatique à chaque push sur main et le 1er de chaque mois à 6 h (heure de Paris en hiver).
+# Lancement manuel possible depuis l'onglet Actions.
 on:
-  # push:
-  #   branches: [main]
-  # schedule:
-  #   - cron: '0 5 1 * *'
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 5 1 * *'
   workflow_dispatch:
 
 concurrency:
@@ -36,8 +36,24 @@ jobs:
       - run: npm ci
       - name: Contrôles (format, lint, PHP, audit, types, build)
         run: npm run verify
+      # Le serveur FTP d'o2switch n'envoie pas son certificat intermédiaire Let's Encrypt.
+      # On le télécharge à l'adresse indiquée dans le certificat (AIA) et on l'ajoute aux
+      # autorités connues de Node. La chaîne reste vérifiée jusqu'à une racine de confiance :
+      # un intermédiaire falsifié ne serait signé par aucune racine et serait refusé.
+      - name: Certificat intermédiaire du serveur FTP
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+        run: |
+          url=$(openssl s_client -connect "$FTP_HOST:21" -starttls ftp </dev/null 2>/dev/null \
+            | openssl x509 -noout -ext authorityInfoAccess \
+            | sed -n 's/.*CA Issuers - URI:\(.*\)/\1/p' | head -1)
+          test -n "$url"
+          curl -fsS "$url" | openssl x509 -inform der -out "$RUNNER_TEMP/ftp-intermediate.pem"
+          openssl x509 -in "$RUNNER_TEMP/ftp-intermediate.pem" -noout -subject -issuer
+          echo "NODE_EXTRA_CA_CERTS=$RUNNER_TEMP/ftp-intermediate.pem" >> "$GITHUB_ENV"
       - name: Déploiement FTPS
         env:
+          FTP_TLS_NAME: arancia.o2switch.net
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}

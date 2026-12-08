@@ -12,6 +12,8 @@
  *   FTP_PASSWORD  — mot de passe de ce compte
  *   FTP_REMOTE    — dossier du site (défaut : public_html)
  *   FTP_SECURE    — 1 = FTPS explicite (défaut), 0 = FTP en clair (déconseillé)
+ *   FTP_TLS_NAME  — nom attendu dans le certificat TLS du serveur, s'il diffère de FTP_HOST
+ *                   (o2switch présente le certificat du serveur mutualisé, ex. arancia.o2switch.net)
  *   FTP_VERBOSE   — 1 pour afficher les échanges FTP
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -43,6 +45,7 @@ const localDir = resolve(root, 'dist');
 const { FTP_HOST: host, FTP_USER: user, FTP_PASSWORD: password } = process.env;
 const remoteDir = process.env.FTP_REMOTE || 'public_html';
 const secure = (process.env.FTP_SECURE ?? '1') !== '0';
+const tlsName = process.env.FTP_TLS_NAME || host;
 
 if (!host || !user || !password) {
   console.error('Variables requises : FTP_HOST, FTP_USER, FTP_PASSWORD (optionnel : FTP_REMOTE, FTP_SECURE).');
@@ -61,7 +64,7 @@ client.ftp.verbose = process.env.FTP_VERBOSE === '1';
 
 try {
   console.log(`Connexion ${secure ? 'FTPS' : 'FTP'} → ${host}…`);
-  await client.access({ host, user, password, secure, secureOptions: { servername: host } });
+  await client.access({ host, user, password, secure, secureOptions: { servername: tlsName } });
   await client.ensureDir(remoteDir);
   console.log(`Envoi de dist/ → ${remoteDir}…`);
   await client.uploadFromDir(localDir);
