@@ -1,5 +1,7 @@
 ---
-interface Props { num: string }
+interface Props {
+  num: string;
+}
 const { num } = Astro.props;
 import { Image } from 'astro:assets';
 import logo42 from '../assets/brand/logo-42-perpignan.png';
@@ -13,13 +15,26 @@ const founders = [
   { name: 'Élodie Cullier', role: 'Front-end, UX/UI, bases de données', tint: 'from-tint to-mist' },
 ];
 ---
-<section id="histoire" class="on-light scroll-mt-6 bg-[linear-gradient(180deg,#ffffff_0%,#f6f9fb_100%)] px-5 py-24 text-navy sm:px-[6%] sm:py-36" aria-labelledby="histoire-title">
+
+<section
+  id="histoire"
+  class="on-light scroll-mt-6 bg-[linear-gradient(180deg,#ffffff_0%,#f6f9fb_100%)] px-5 py-24 text-navy sm:px-[6%] sm:py-36"
+  aria-labelledby="histoire-title"
+>
   <div class="mx-auto grid max-w-[1180px] items-center gap-16 lg:grid-cols-2 lg:gap-20">
     <ul class="stagger order-2 grid grid-cols-2 gap-4 sm:gap-5 lg:order-1">
       {founders.map((f, i) => (
         <li class:list={['reveal', i === 1 && 'mt-16']}>
           {/* TODO : remplacer par les photos des cofondatrices */}
-          <div class:list={['flex aspect-[3/4] w-full items-center justify-center rounded-[28px] bg-gradient-to-br text-sm text-plum', f.tint]} aria-hidden="true">Photo à venir</div>
+          <div
+            class:list={[
+              'flex aspect-[3/4] w-full items-center justify-center rounded-[28px] bg-gradient-to-br text-sm text-plum',
+              f.tint,
+            ]}
+            aria-hidden="true"
+          >
+            Photo à venir
+          </div>
           <p class="mt-3.5 text-xl sm:text-[22px]">{f.name}</p>
           <p class="text-[15px] text-soft">{f.role}</p>
         </li>
@@ -27,17 +42,41 @@ const founders = [
     </ul>
     <div class="reveal order-1 lg:order-2">
       <Eyebrow class="text-plum">{num} · Notre histoire</Eyebrow>
-      <h2 id="histoire-title" class="mt-5 mb-6 text-4xl leading-[1.05] sm:text-[54px]">D'un aéroport et d'un atelier Apple au code.</h2>
-      <p class="mb-4 text-xl text-soft">Nous nous sommes rencontrées à 42 Perpignan, une école sans cours magistraux où l'on apprend en faisant. Après trois ans à travailler ensemble, nous avons fondé l'agence <a href={SITE.eviedev} class="text-navy underline underline-offset-4">EVie Dev</a>.</p>
-      <blockquote class="mt-7 border-l-2 border-mist pl-6 text-2xl leading-snug text-plum sm:text-[28px]">« Le syndrome de l'imposteur, nous l'avons connu. C'est aussi pour cela que ProxyGirl's existe. »</blockquote>
+      <h2 id="histoire-title" class="mt-5 mb-6 text-4xl leading-[1.05] sm:text-[54px]">
+        D'un aéroport et d'un atelier Apple au code.
+      </h2>
+      <p class="mb-4 text-xl text-soft">
+        Nous nous sommes rencontrées à 42 Perpignan, une école sans cours magistraux où l'on apprend en faisant. Après
+        trois ans à travailler ensemble, nous avons fondé l'agence{' '}
+        <a href={SITE.eviedev} class="text-navy underline underline-offset-4">
+          EVie Dev
+        </a>
+        .
+      </p>
+      <blockquote class="mt-7 border-l-2 border-mist pl-6 text-2xl leading-snug text-plum sm:text-[28px]">
+        « Le syndrome de l'imposteur, nous l'avons connu. C'est aussi pour cela que ProxyGirl's existe. »
+      </blockquote>
       <p class="mt-10 mb-4 text-[13px] tracking-[.2em] text-plum uppercase">Ils nous accompagnent</p>
       <ul class="flex flex-wrap items-center gap-7">
-        <li><Image src={logo42} alt="42 Perpignan" height={96} class="h-12 w-auto" /></li>
-        <li><Image src={badge} alt="Budget participatif Région Occitanie" height={160} class="h-20 w-auto" /></li>
-        <li><Image src={bpce} alt="BPCE Systèmes d'Information" height={88} class="h-11 w-auto rounded-md" /></li>
-        <li><Image src={webedia} alt="Webedia" height={72} class="h-9 w-auto rounded-md" /></li>
+        <li>
+          <Image src={logo42} alt="42 Perpignan" height={96} class="h-12 w-auto" />
+        </li>
+        <li>
+          <Image src={badge} alt="Budget participatif Région Occitanie" height={160} class="h-20 w-auto" />
+        </li>
+        <li>
+          <Image src={bpce} alt="BPCE Systèmes d'Information" height={88} class="h-11 w-auto rounded-md" />
+        </li>
+        <li>
+          <Image src={webedia} alt="Webedia" height={72} class="h-9 w-auto rounded-md" />
+        </li>
       </ul>
-      <a href="/contact/?sujet=partenariat" class="mt-8 inline-flex items-center gap-2 py-2 text-lg text-navy underline underline-offset-4">Votre entreprise veut s'engager ? Devenez partenaire <span aria-hidden="true">→</span></a>
+      <a
+        href="/contact/?sujet=partenariat"
+        class="mt-8 inline-flex items-center gap-2 py-2 text-lg text-navy underline underline-offset-4"
+      >
+        Votre entreprise veut s'engager ? Devenez partenaire <span aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>

@@ -1,15 +1,23 @@
 ---
-interface Props { num: string }
+interface Props {
+  num: string;
+}
 const { num } = Astro.props;
 import Eyebrow from './Eyebrow.astro';
 ---
+
 <section class="grid-lines bg-deep px-5 py-24 sm:px-[6%] sm:py-36" aria-labelledby="manifeste-title">
   <div class="mx-auto max-w-[1180px]">
-    <Eyebrow class="reveal text-mist"><span id="manifeste-title">{num} · Manifeste</span></Eyebrow>
+    <Eyebrow class="reveal text-mist">
+      <span id="manifeste-title">{num} · Manifeste</span>
+    </Eyebrow>
     <p class="mt-8 text-3xl leading-[1.22] text-haze sm:text-5xl">
       <span class="lit">Nous sommes deux femmes en reconversion, formées à 42 Perpignan.</span>{' '}
       <span class="lit">Aujourd'hui développeuses, nous ouvrons aux autres la porte</span>{' '}
-      <span class="lit">que nous aurions aimé trouver : <span class="text-ice">des modèles, des repères et un premier pas sans jugement.</span></span>
+      <span class="lit">
+        que nous aurions aimé trouver :{' '}
+        <span class="text-ice">des modèles, des repères et un premier pas sans jugement.</span>
+      </span>
     </p>
   </div>
 </section>

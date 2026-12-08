@@ -1,10 +1,10 @@
 ---
-name: "Frances Allen"
-years: "1932 – 2020"
-role: "Première femme prix Turing"
-intro: "Pionnière des optimisations de compilateurs et première femme à recevoir le prix Turing"
+name: 'Frances Allen'
+years: '1932 – 2020'
+role: 'Première femme prix Turing'
+intro: 'Pionnière des optimisations de compilateurs et première femme à recevoir le prix Turing'
 bio: "Pionnière de l'optimisation des compilateurs, première femme lauréate du prix Turing."
-description: "Découvrez Frances Allen, pionnière des optimisations de compilateurs. Première femme à recevoir le prestigieux prix Turing."
+description: 'Découvrez Frances Allen, pionnière des optimisations de compilateurs. Première femme à recevoir le prestigieux prix Turing.'
 image: ../../assets/pionnieres/frances.webp
 mois: 4
 ---

@@ -1,10 +1,10 @@
 ---
-name: "Shafi Goldwasser"
-years: "Née en 1958"
-role: "Cryptographie moderne"
-intro: "Référence mondiale en cryptographie et lauréate du prix Turing"
-bio: "Figure de la cryptographie moderne, prix Turing 2012."
-description: "Découvrez Shafi Goldwasser, référence mondiale en cryptographie et théorie de la complexité. Prix Turing pour ses travaux sur les preuves à divulgation nulle de connaissance."
+name: 'Shafi Goldwasser'
+years: 'Née en 1958'
+role: 'Cryptographie moderne'
+intro: 'Référence mondiale en cryptographie et lauréate du prix Turing'
+bio: 'Figure de la cryptographie moderne, prix Turing 2012.'
+description: 'Découvrez Shafi Goldwasser, référence mondiale en cryptographie et théorie de la complexité. Prix Turing pour ses travaux sur les preuves à divulgation nulle de connaissance.'
 image: ../../assets/pionnieres/shafi.webp
 mois: 8
 ---

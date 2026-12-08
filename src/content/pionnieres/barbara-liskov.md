@@ -1,10 +1,10 @@
 ---
-name: "Barbara Liskov"
-years: "Née en 1939"
-role: "Abstraction des données"
-intro: "Pionnière de la programmation orientée objet et lauréate du prix Turing"
+name: 'Barbara Liskov'
+years: 'Née en 1939'
+role: 'Abstraction des données'
+intro: 'Pionnière de la programmation orientée objet et lauréate du prix Turing'
 bio: "Ses travaux sur l'abstraction des données fondent la programmation moderne. Prix Turing 2008."
-description: "Découvrez Barbara Liskov, pionnière de la programmation orientée objet. Elle a introduit le Liskov Substitution Principle et est lauréate du prix Turing."
+description: 'Découvrez Barbara Liskov, pionnière de la programmation orientée objet. Elle a introduit le Liskov Substitution Principle et est lauréate du prix Turing.'
 image: ../../assets/pionnieres/barbara.webp
 mois: 9
 ---

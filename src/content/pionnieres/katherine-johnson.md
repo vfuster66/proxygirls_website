@@ -1,10 +1,10 @@
 ---
-name: "Katherine Johnson"
-years: "1918 – 2020"
-role: "Calculs des missions de la NASA"
-intro: "Mathématicienne de la NASA dont les calculs ont rendu possibles les premiers vols spatiaux habités"
-bio: "Mathématicienne de la NASA, elle calcule les trajectoires des premiers vols spatiaux habités américains."
-description: "Découvrez Katherine Johnson, mathématicienne de la NASA. Ses calculs ont rendu possibles les premiers vols spatiaux habités, dont Apollo 11."
+name: 'Katherine Johnson'
+years: '1918 – 2020'
+role: 'Calculs des missions de la NASA'
+intro: 'Mathématicienne de la NASA dont les calculs ont rendu possibles les premiers vols spatiaux habités'
+bio: 'Mathématicienne de la NASA, elle calcule les trajectoires des premiers vols spatiaux habités américains.'
+description: 'Découvrez Katherine Johnson, mathématicienne de la NASA. Ses calculs ont rendu possibles les premiers vols spatiaux habités, dont Apollo 11.'
 image: ../../assets/pionnieres/katherine.webp
 mois: 2
 ---

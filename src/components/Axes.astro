@@ -1,17 +1,24 @@
 ---
-interface Props { num: string }
+interface Props {
+  num: string;
+}
 const { num } = Astro.props;
 import Eyebrow from './Eyebrow.astro';
 import { AXES } from '../data/site';
 ---
+
 <section id="axes" class="scroll-mt-6 bg-dusk px-5 py-24 sm:px-[6%] sm:py-36" aria-labelledby="axes-title">
   <div class="mx-auto max-w-[1180px]">
     <div class="reveal mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
       <div>
         <Eyebrow class="text-ice">{num} · Nos quatre axes</Eyebrow>
-        <h2 id="axes-title" class="mt-5 max-w-[760px] text-4xl leading-[1.04] sm:text-[64px]">Quatre axes, pour chaque âge et chaque parcours.</h2>
+        <h2 id="axes-title" class="mt-5 max-w-[760px] text-4xl leading-[1.04] sm:text-[64px]">
+          Quatre axes, pour chaque âge et chaque parcours.
+        </h2>
       </div>
-      <p class="max-w-[340px] text-haze">Choisissez un axe pour découvrir à qui il s'adresse et ce qui arrive en 2027.</p>
+      <p class="max-w-[340px] text-haze">
+        Choisissez un axe pour découvrir à qui il s'adresse et ce qui arrive en 2027.
+      </p>
     </div>
 
     <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-16" data-tabs>
@@ -43,15 +50,24 @@ import { AXES } from '../data/site';
         >
           <div class="flex items-start justify-between gap-4">
             <p class="text-[13px] tracking-[.2em] text-ice uppercase">{a.public}</p>
-            <span class="text-7xl leading-[.8] text-ice/25 sm:text-8xl" aria-hidden="true">{a.num}</span>
+            <span class="text-7xl leading-[.8] text-ice/25 sm:text-8xl" aria-hidden="true">
+              {a.num}
+            </span>
           </div>
           <p class="text-2xl leading-snug sm:text-[30px]">{a.pitch}</p>
           <ul class="flex flex-wrap gap-2.5" aria-label="Thèmes abordés">
-            {a.tags.map((t) => <li class="rounded-full border border-ice/50 bg-ice/10 px-4 py-2 text-[15px]">{t}</li>)}
+            {a.tags.map((t) => (
+              <li class="rounded-full border border-ice/50 bg-ice/10 px-4 py-2 text-[15px]">{t}</li>
+            ))}
           </ul>
           <div class="mt-auto flex flex-wrap items-baseline justify-between gap-3 border-t border-ice/25 pt-6">
-            <p><span class="block text-[13px] tracking-[.2em] text-mist uppercase">En 2027 · {a.when}</span><span class="text-2xl">{a.action}</span></p>
-            <a href="/ateliers/#ateliers" class="text-ice underline-offset-4 hover:underline">Voir les ateliers <span aria-hidden="true">→</span></a>
+            <p>
+              <span class="block text-[13px] tracking-[.2em] text-mist uppercase">En 2027 · {a.when}</span>
+              <span class="text-2xl">{a.action}</span>
+            </p>
+            <a href="/ateliers/#ateliers" class="text-ice underline-offset-4 hover:underline">
+              Voir les ateliers <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       ))}

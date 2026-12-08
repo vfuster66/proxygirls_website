@@ -1,19 +1,32 @@
 ---
 import { getCollection } from 'astro:content';
 import Eyebrow from './Eyebrow.astro';
-interface Props { num: string; items: Awaited<ReturnType<typeof getCollection<'temoignages'>>> }
+interface Props {
+  num: string;
+  items: Awaited<ReturnType<typeof getCollection<'temoignages'>>>;
+}
 const { num, items } = Astro.props;
 ---
-<section id="temoignages" class="scroll-mt-6 bg-dusk px-5 py-24 sm:px-[6%] sm:py-32" aria-labelledby="temoignages-title">
+
+<section
+  id="temoignages"
+  class="scroll-mt-6 bg-dusk px-5 py-24 sm:px-[6%] sm:py-32"
+  aria-labelledby="temoignages-title"
+>
   <div class="mx-auto max-w-[1180px]">
     <Eyebrow class="reveal text-ice">{num} · Elles en parlent</Eyebrow>
-    <h2 id="temoignages-title" class="reveal mt-5 mb-12 text-4xl leading-[1.04] sm:text-[54px]">Ce qu'elles en retiennent.</h2>
+    <h2 id="temoignages-title" class="reveal mt-5 mb-12 text-4xl leading-[1.04] sm:text-[54px]">
+      Ce qu'elles en retiennent.
+    </h2>
     <ul class="stagger grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {items.map(({ data }) => (
         <li class="reveal">
           <figure class="glass flex h-full flex-col justify-between gap-6 rounded-3xl p-7">
             <blockquote class="text-2xl leading-snug text-snow">« {data.citation} »</blockquote>
-            <figcaption><span class="block text-lg text-ice">{data.prenom}</span><span class="text-haze">{data.parcours}</span></figcaption>
+            <figcaption>
+              <span class="block text-lg text-ice">{data.prenom}</span>
+              <span class="text-haze">{data.parcours}</span>
+            </figcaption>
           </figure>
         </li>
       ))}

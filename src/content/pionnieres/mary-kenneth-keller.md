@@ -1,10 +1,10 @@
 ---
-name: "Mary Kenneth Keller"
-years: "1913 – 1985"
-role: "Première docteure en informatique"
-intro: "Première femme docteure en informatique aux États-Unis et contributrice au langage BASIC"
-bio: "Première femme docteure en informatique aux États-Unis, elle participe au développement de BASIC."
-description: "Découvrez Mary Kenneth Keller, première femme docteure en informatique aux États-Unis. Elle a participé au développement du langage BASIC pour démocratiser la programmation."
+name: 'Mary Kenneth Keller'
+years: '1913 – 1985'
+role: 'Première docteure en informatique'
+intro: 'Première femme docteure en informatique aux États-Unis et contributrice au langage BASIC'
+bio: 'Première femme docteure en informatique aux États-Unis, elle participe au développement de BASIC.'
+description: 'Découvrez Mary Kenneth Keller, première femme docteure en informatique aux États-Unis. Elle a participé au développement du langage BASIC pour démocratiser la programmation.'
 image: ../../assets/pionnieres/mary.webp
 mois: 7
 ---

@@ -1,7 +1,7 @@
 ---
-name: "Joan Clarke"
-years: "1917 – 1996"
-role: "Cryptanalyste à Bletchley Park"
+name: 'Joan Clarke'
+years: '1917 – 1996'
+role: 'Cryptanalyste à Bletchley Park'
 intro: "Crypto-analyste à Bletchley Park et collaboratrice d'Alan Turing"
 bio: "Cryptanalyste à Bletchley Park, elle participe au décryptage d'Enigma."
 description: "Découvrez Joan Clarke, crypto-analyste à Bletchley Park et collaboratrice d'Alan Turing. Elle a contribué au décryptage d'Enigma pendant la Seconde Guerre mondiale."

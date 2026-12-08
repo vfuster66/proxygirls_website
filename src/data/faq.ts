@@ -18,7 +18,7 @@ export const FAQ = [
   },
   {
     q: 'Je représente une école, une association ou une entreprise. Comment travailler avec vous ?',
-    a: "Écrivez-nous via le formulaire en choisissant « Organiser un atelier » ou « Devenir partenaire ». On construit ensemble un format adapté à votre public.",
+    a: 'Écrivez-nous via le formulaire en choisissant « Organiser un atelier » ou « Devenir partenaire ». On construit ensemble un format adapté à votre public.',
   },
   {
     q: 'Vous êtes journaliste ?',

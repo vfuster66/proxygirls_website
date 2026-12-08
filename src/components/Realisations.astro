@@ -1,5 +1,7 @@
 ---
-interface Props { num: string }
+interface Props {
+  num: string;
+}
 const { num } = Astro.props;
 import { Image } from 'astro:assets';
 import Eyebrow from './Eyebrow.astro';
@@ -12,26 +14,47 @@ import bpce from '../assets/partners/bpce.webp';
 import webedia from '../assets/partners/webedia.webp';
 import badge from '../assets/partners/badge_bp.webp';
 ---
-<section id="realisations" class="on-light scroll-mt-6 bg-dawn px-5 py-24 text-navy sm:px-[6%] sm:py-36" aria-labelledby="realisations-title">
+
+<section
+  id="realisations"
+  class="on-light scroll-mt-6 bg-dawn px-5 py-24 text-navy sm:px-[6%] sm:py-36"
+  aria-labelledby="realisations-title"
+>
   <div class="mx-auto max-w-[1180px]">
     <div class="reveal mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
       <div>
         <Eyebrow class="text-plum">{num} · Déjà fait</Eyebrow>
-        <h2 id="realisations-title" class="mt-5 max-w-[760px] text-4xl leading-[1.04] sm:text-[64px]">On ne fait pas que promettre.</h2>
+        <h2 id="realisations-title" class="mt-5 max-w-[760px] text-4xl leading-[1.04] sm:text-[64px]">
+          On ne fait pas que promettre.
+        </h2>
       </div>
-      <p class="max-w-[360px] text-lg text-soft">Rencontres, visites, radio : depuis notre création, on va là où le numérique se fait, et on emmène les étudiantes avec nous.</p>
+      <p class="max-w-[360px] text-lg text-soft">
+        Rencontres, visites, radio : depuis notre création, on va là où le numérique se fait, et on emmène les
+        étudiantes avec nous.
+      </p>
     </div>
 
     <ul class="stagger grid gap-5 md:grid-cols-6 md:grid-rows-[auto_auto]">
       <!-- Barcelone : grande carte photo -->
       <li class="reveal md:col-span-4 md:row-span-2">
         <article class="group relative h-full min-h-[420px] overflow-hidden rounded-[28px] bg-navy text-snow shadow-[0_30px_70px_rgb(35_46_84/.2)]">
-          <Image src={barcelone} alt="Six membres de ProxyGirl's, chapeau de paille sur la tête, devant l'entrée de 42 Barcelona" width={1200} class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-          <div class="absolute inset-0 bg-[linear-gradient(0deg,rgb(27_35_70/.95)_0%,rgb(27_35_70/.55)_40%,rgb(27_35_70/0)_70%)]" aria-hidden="true"></div>
+          <Image
+            src={barcelone}
+            alt="Six membres de ProxyGirl's, chapeau de paille sur la tête, devant l'entrée de 42 Barcelona"
+            width={1200}
+            class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+          <div
+            class="absolute inset-0 bg-[linear-gradient(0deg,rgb(27_35_70/.95)_0%,rgb(27_35_70/.55)_40%,rgb(27_35_70/0)_70%)]"
+            aria-hidden="true"
+          ></div>
           <div class="relative flex h-full min-h-[420px] flex-col justify-end gap-3 p-7 sm:p-9">
             <p class="text-[13px] tracking-[.2em] text-ice uppercase">Rencontre inter-écoles</p>
             <h3 class="text-3xl leading-tight sm:text-[40px]">Cap sur 42 Barcelona</h3>
-            <p class="max-w-[520px] text-lg text-haze">Une délégation ProxyGirl's est allée à la rencontre des étudiantes du campus de Barcelone, pour échanger sur nos parcours et tisser des liens entre écoles.</p>
+            <p class="max-w-[520px] text-lg text-haze">
+              Une délégation ProxyGirl's est allée à la rencontre des étudiantes du campus de Barcelone, pour échanger
+              sur nos parcours et tisser des liens entre écoles.
+            </p>
             <div class="mt-2 flex gap-3" aria-hidden="true">
               <Image src={barcelone1} alt="" width={240} class="h-16 w-16 rounded-xl object-cover ring-2 ring-ice/40" />
               <Image src={barcelone2} alt="" width={320} class="h-16 w-24 rounded-xl object-cover ring-2 ring-ice/40" />
@@ -44,20 +67,36 @@ import badge from '../assets/partners/badge_bp.webp';
       <li class="reveal md:col-span-2">
         <article class="flex h-full flex-col overflow-hidden rounded-[28px] bg-snow shadow-[0_20px_50px_rgb(35_46_84/.12)]">
           <div class="relative">
-            <Image src={francebleu2} alt="Le plateau de France Bleu Roussillon pendant l'émission « Les métiers du numérique, c'est pour les filles ! »" width={880} class="aspect-[16/10] w-full object-cover" />
-            <Image src={francebleu1} alt="" width={260} class="absolute -bottom-6 right-5 h-16 w-20 rounded-xl object-cover shadow-lg ring-4 ring-snow" />
+            <Image
+              src={francebleu2}
+              alt="Le plateau de France Bleu Roussillon pendant l'émission « Les métiers du numérique, c'est pour les filles ! »"
+              width={880}
+              class="aspect-[16/10] w-full object-cover"
+            />
+            <Image
+              src={francebleu1}
+              alt=""
+              width={260}
+              class="absolute -bottom-6 right-5 h-16 w-20 rounded-xl object-cover shadow-lg ring-4 ring-snow"
+            />
           </div>
           <div class="flex flex-col gap-2 p-6 pt-8">
             <p class="text-[13px] tracking-[.2em] text-plum uppercase">À la radio</p>
             <h3 class="text-2xl leading-tight">Invitées de France Bleu Roussillon</h3>
-            <p class="text-soft">« Les métiers du numérique, c'est pour les filles ! » : on l'a dit à l'antenne, dans L'invité du dernier café.</p>
+            <p class="text-soft">
+              « Les métiers du numérique, c'est pour les filles ! » : on l'a dit à l'antenne, dans L'invité du dernier
+              café.
+            </p>
           </div>
         </article>
       </li>
 
       <!-- Budget participatif -->
       <li class="reveal md:col-span-2">
-        <a href="/nos-actions/#budget" class="lift flex h-full items-center gap-5 rounded-[28px] bg-[linear-gradient(135deg,#b7eff6,#9dc5d0)] p-6 text-navy no-underline">
+        <a
+          href="/nos-actions/#budget"
+          class="lift flex h-full items-center gap-5 rounded-[28px] bg-[linear-gradient(135deg,#b7eff6,#9dc5d0)] p-6 text-navy no-underline"
+        >
           <Image src={badge} alt="" width={200} class="h-20 w-auto shrink-0 rounded-xl bg-white p-2" />
           <span>
             <span class="block text-[13px] tracking-[.2em] text-plum uppercase">Lauréate 2024</span>
@@ -74,7 +113,11 @@ import badge from '../assets/partners/badge_bp.webp';
             <Image src={bpce} alt="BPCE Systèmes d'Information" height={88} class="h-11 w-auto rounded-md" />
           </div>
           <h3 class="text-2xl leading-tight">Dans les coulisses de BPCE-SI, à Saint-Estève</h3>
-          <p class="text-soft">Présentation des métiers, immersion dans les espaces techniques et échanges avec les équipes sur leurs outils et leurs innovations. Et une réflexion commune sur de futures collaborations autour du numérique et de l'inclusion.</p>
+          <p class="text-soft">
+            Présentation des métiers, immersion dans les espaces techniques et échanges avec les équipes sur leurs
+            outils et leurs innovations. Et une réflexion commune sur de futures collaborations autour du numérique et
+            de l'inclusion.
+          </p>
         </article>
       </li>
 
@@ -86,15 +129,27 @@ import badge from '../assets/partners/badge_bp.webp';
             <Image src={webedia} alt="Webedia" height={72} class="h-9 w-auto rounded-md" />
           </div>
           <h3 class="text-2xl leading-tight">Women@Webedia</h3>
-          <p class="text-soft">Des collaboratrices de Webedia nous ont raconté leurs parcours, parfois atypiques, leurs reconversions et leur quotidien. Des modèles féminins accessibles, la preuve que chacune a sa place dans la tech.</p>
+          <p class="text-soft">
+            Des collaboratrices de Webedia nous ont raconté leurs parcours, parfois atypiques, leurs reconversions et
+            leur quotidien. Des modèles féminins accessibles, la preuve que chacune a sa place dans la tech.
+          </p>
         </article>
       </li>
     </ul>
 
     <ul class="reveal mt-10 grid gap-4 sm:grid-cols-3" aria-label="Ce que nous faisons toute l'année">
-      <li class="rounded-2xl bg-tint px-6 py-5"><p class="text-xl">Rencontres inter-écoles</p><p class="text-soft">Faire se croiser les étudiantes d'écoles différentes.</p></li>
-      <li class="rounded-2xl bg-tint px-6 py-5"><p class="text-xl">Visites d'entreprises</p><p class="text-soft">Découvrir le terrain et rencontrer des professionnelles.</p></li>
-      <li class="rounded-2xl bg-tint px-6 py-5"><p class="text-xl">Soutien aux étudiantes</p><p class="text-soft">Un cadre bienveillant et solidaire à 42 Perpignan.</p></li>
+      <li class="rounded-2xl bg-tint px-6 py-5">
+        <p class="text-xl">Rencontres inter-écoles</p>
+        <p class="text-soft">Faire se croiser les étudiantes d'écoles différentes.</p>
+      </li>
+      <li class="rounded-2xl bg-tint px-6 py-5">
+        <p class="text-xl">Visites d'entreprises</p>
+        <p class="text-soft">Découvrir le terrain et rencontrer des professionnelles.</p>
+      </li>
+      <li class="rounded-2xl bg-tint px-6 py-5">
+        <p class="text-xl">Soutien aux étudiantes</p>
+        <p class="text-soft">Un cadre bienveillant et solidaire à 42 Perpignan.</p>
+      </li>
     </ul>
   </div>
 </section>

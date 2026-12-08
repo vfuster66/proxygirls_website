@@ -1,6 +1,7 @@
 ---
 // Déclenche les animations à l'entrée dans l'écran (voir « Apparition au défilement » dans global.css).
 ---
+
 <script>
   // Fonctionne aussi avec « Réduire les animations » : le CSS ne garde alors que des fondus.
   if ('IntersectionObserver' in window) {
@@ -25,26 +26,32 @@
       const duration = Number(el.dataset.countDuration ?? 1400);
       const linear = 'countDuration' in el.dataset;
       el.textContent = '0';
-      setTimeout(() => {
-        const start = performance.now();
-        const tick = (t: number) => {
-          const p = Math.min(1, (t - start) / duration);
-          el.textContent = String(Math.round(end * (linear ? p : 1 - Math.pow(1 - p, 3))));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }, Number(el.dataset.countDelay ?? 0));
+      setTimeout(
+        () => {
+          const start = performance.now();
+          const tick = (t: number) => {
+            const p = Math.min(1, (t - start) / duration);
+            el.textContent = String(Math.round(end * (linear ? p : 1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        },
+        Number(el.dataset.countDelay ?? 0),
+      );
     };
-    const counters = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const trigger = e.target as HTMLElement;
-        document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
-          if ((el.dataset.countWith ? document.getElementById(el.dataset.countWith) : el) === trigger) run(el);
-        });
-        counters.unobserve(trigger);
-      }
-    }, { threshold: 0.35 });
+    const counters = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const trigger = e.target as HTMLElement;
+          document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+            if ((el.dataset.countWith ? document.getElementById(el.dataset.countWith) : el) === trigger) run(el);
+          });
+          counters.unobserve(trigger);
+        }
+      },
+      { threshold: 0.35 },
+    );
     document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
       counters.observe((el.dataset.countWith && document.getElementById(el.dataset.countWith)) || el);
     });

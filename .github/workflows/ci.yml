@@ -2,6 +2,8 @@ name: Vérifications
 
 on:
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -16,4 +18,13 @@ jobs:
           node-version-file: '.nvmrc'
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Format (Prettier)
+        run: npm run format:check
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Syntaxe PHP du formulaire
+        run: npm run lint:php
+      - name: Audit des dépendances
+        run: npm run audit
+      - name: Types et build
+        run: npm run build

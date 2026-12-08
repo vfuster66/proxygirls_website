@@ -1,9 +1,9 @@
 ---
-name: "Ada Lovelace"
-years: "1815 – 1852"
-role: "Première programmeuse"
+name: 'Ada Lovelace'
+years: '1815 – 1852'
+role: 'Première programmeuse'
 intro: "Pionnière de la science informatique et première programmeuse de l'histoire"
-bio: "Elle écrit le premier algorithme destiné à une machine, la machine analytique de Babbage."
+bio: 'Elle écrit le premier algorithme destiné à une machine, la machine analytique de Babbage.'
 description: "Découvrez Ada Lovelace, pionnière de la science informatique et première programmeuse de l'histoire. Son héritage inspire encore aujourd'hui les femmes dans le numérique."
 image: ../../assets/pionnieres/ada.webp
 mois: 10

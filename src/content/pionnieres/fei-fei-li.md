@@ -1,7 +1,7 @@
 ---
-name: "Fei-Fei Li"
-years: "Née en 1976"
-role: "Vision par ordinateur"
+name: 'Fei-Fei Li'
+years: 'Née en 1976'
+role: 'Vision par ordinateur'
 intro: "Pionnière de l'intelligence artificielle moderne et créatrice d'ImageNet"
 bio: "Elle crée ImageNet, la base d'images qui a relancé l'intelligence artificielle."
 description: "Découvrez Fei-Fei Li, pionnière de l'intelligence artificielle moderne et de la vision par ordinateur. Créatrice d'ImageNet, base de données qui a révolutionné le deep learning."

@@ -1,9 +1,9 @@
 ---
-name: "Radia Perlman"
-years: "Née en 1951"
-role: "Architecte des réseaux"
-intro: "Surnommée la \"mère de l'Internet\", inventrice du protocole STP"
-bio: "Elle invente le protocole Spanning Tree, essentiel au fonctionnement des réseaux."
+name: 'Radia Perlman'
+years: 'Née en 1951'
+role: 'Architecte des réseaux'
+intro: 'Surnommée la "mère de l''Internet", inventrice du protocole STP'
+bio: 'Elle invente le protocole Spanning Tree, essentiel au fonctionnement des réseaux.'
 description: "Découvrez Radia Perlman, surnommée la mère de l'Internet. Elle a inventé le protocole STP (Spanning Tree Protocol), essentiel au fonctionnement des réseaux modernes."
 image: ../../assets/pionnieres/radia.webp
 mois: 5

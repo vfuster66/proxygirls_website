@@ -1,5 +1,7 @@
 ---
-interface Props { num: string }
+interface Props {
+  num: string;
+}
 const { num } = Astro.props;
 import { getImage } from 'astro:assets';
 import hand from '../assets/brand/hand-right.jpg';
@@ -13,25 +15,48 @@ const options = [
   { kicker: 'Je demande', label: 'Écrire à l’équipe', href: '/contact/' },
 ];
 ---
-<section id="rejoindre" class="relative isolate scroll-mt-6 overflow-hidden bg-[radial-gradient(ellipse_70%_50%_at_100%_100%,rgb(81_75_105/.55),transparent_70%),linear-gradient(180deg,#1b2346_0%,#232e54_100%)]" aria-labelledby="contact-title">
+
+<section
+  id="rejoindre"
+  class="relative isolate scroll-mt-6 overflow-hidden bg-[radial-gradient(ellipse_70%_50%_at_100%_100%,rgb(81_75_105/.55),transparent_70%),linear-gradient(180deg,#1b2346_0%,#232e54_100%)]"
+  aria-labelledby="contact-title"
+>
   {/* Même main et même cadrage que l'accueil, en miroir : la main du haut tend vers la gauche, celle du bas vers la droite */}
   <div class="absolute inset-0 -z-20 -scale-x-100" aria-hidden="true">
-    <div class="hand-bg hand-right kenburns absolute inset-0 bg-cover bg-[70%_center]" style={`background-image:url(${bg.src})`}></div>
+    <div
+      class="hand-bg hand-right kenburns absolute inset-0 bg-cover bg-[70%_center]"
+      style={`background-image:url(${bg.src})`}
+    ></div>
   </div>
-  <div class="absolute inset-0 -z-10 bg-[linear-gradient(262deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.92)_55%,rgb(35_46_84/.55)_100%),linear-gradient(180deg,#1b2346_0%,rgb(27_35_70/0)_18%)] md:bg-[linear-gradient(262deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.88)_40%,rgb(35_46_84/.2)_66%,rgb(35_46_84/0)_80%),linear-gradient(180deg,#1b2346_0%,rgb(27_35_70/0)_18%)]" aria-hidden="true"></div>
+  <div
+    class="absolute inset-0 -z-10 bg-[linear-gradient(262deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.92)_55%,rgb(35_46_84/.55)_100%),linear-gradient(180deg,#1b2346_0%,rgb(27_35_70/0)_18%)] md:bg-[linear-gradient(262deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.88)_40%,rgb(35_46_84/.2)_66%,rgb(35_46_84/0)_80%),linear-gradient(180deg,#1b2346_0%,rgb(27_35_70/0)_18%)]"
+    aria-hidden="true"
+  ></div>
   <div class="flex min-h-[max(100svh,640px)] items-center justify-end px-5 py-24 sm:px-[6%] sm:py-32">
     <div class="flex w-full max-w-[640px] flex-col gap-5">
       <Eyebrow class="reveal text-ice">{num} · Nous rejoindre</Eyebrow>
-      <h2 id="contact-title" class="reveal text-5xl leading-[.98] sm:text-[84px]">Tendez la main, <span class="glow-text">on la prend.</span></h2>
+      <h2 id="contact-title" class="reveal text-5xl leading-[.98] sm:text-[84px]">
+        Tendez la main, <span class="glow-text">on la prend.</span>
+      </h2>
       <ul class="stagger mt-5 flex flex-col gap-3.5">
         {options.map((o) => (
           <li class="reveal">
-            <a href={o.href} class:list={['glass lift flex items-center justify-between gap-4 rounded-3xl px-6 py-5 text-snow no-underline sm:px-7 sm:py-6', o.strong && '!border-ice/70 !bg-ice/15']}>
+            <a
+              href={o.href}
+              class:list={[
+                'glass lift flex items-center justify-between gap-4 rounded-3xl px-6 py-5 text-snow no-underline sm:px-7 sm:py-6',
+                o.strong && '!border-ice/70 !bg-ice/15',
+              ]}
+            >
               <span>
-                <span class:list={['block text-[13px] tracking-[.2em] uppercase', o.strong ? 'text-ice' : 'text-mist']}>{o.kicker}</span>
+                <span class:list={['block text-[13px] tracking-[.2em] uppercase', o.strong ? 'text-ice' : 'text-mist']}>
+                  {o.kicker}
+                </span>
                 <span class="text-2xl sm:text-[26px]">{o.label}</span>
               </span>
-              <span class="text-3xl text-ice" aria-hidden="true">→</span>
+              <span class="text-3xl text-ice" aria-hidden="true">
+                →
+              </span>
             </a>
           </li>
         ))}

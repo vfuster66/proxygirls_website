@@ -1,10 +1,10 @@
 ---
-name: "Grace Hopper"
-years: "1906 – 1992"
-role: "Pionnière des compilateurs"
-intro: "Pionnière du langage machine vers langage naturel et inventrice du premier compilateur"
+name: 'Grace Hopper'
+years: '1906 – 1992'
+role: 'Pionnière des compilateurs'
+intro: 'Pionnière du langage machine vers langage naturel et inventrice du premier compilateur'
 bio: "Elle conçoit l'un des premiers compilateurs et contribue à la naissance du langage COBOL."
-description: "Découvrez Grace Hopper, pionnière du langage machine vers langage naturel. Inventrice du premier compilateur et contributrice au langage COBOL."
+description: 'Découvrez Grace Hopper, pionnière du langage machine vers langage naturel. Inventrice du premier compilateur et contributrice au langage COBOL.'
 image: ../../assets/pionnieres/grace.webp
 mois: 12
 ---

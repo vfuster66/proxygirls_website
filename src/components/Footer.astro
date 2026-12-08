@@ -5,48 +5,93 @@ import badgeBp from '../assets/partners/badge_bp.webp';
 import { SITE, NAV } from '../data/site';
 const year = new Date().getFullYear();
 const explore = NAV.filter((l) => l.href !== '/contact/');
-const link = 'inline-block py-1.5 text-haze no-underline transition-colors hover:text-ice hover:underline underline-offset-4';
+const link =
+  'inline-block py-1.5 text-haze no-underline transition-colors hover:text-ice hover:underline underline-offset-4';
 const title = 'mb-4 text-[13px] tracking-[.22em] text-mist uppercase';
 ---
+
 <footer class="relative overflow-hidden border-t border-ice/15 bg-night text-[16px] text-haze">
-  <div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[70%] -translate-x-1/2 rounded-full bg-ice/10 blur-3xl" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[70%] -translate-x-1/2 rounded-full bg-ice/10 blur-3xl"
+    aria-hidden="true"
+  ></div>
 
   <div class="relative mx-auto grid max-w-[1180px] gap-12 px-5 pt-16 pb-10 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-10">
     <div>
       <Image src={logoWhite} alt="ProxyGirl's" width={220} class="h-12 w-auto" />
       <p class="mt-3 text-[13px] tracking-[.22em] text-mist uppercase">{SITE.slogan}</p>
-      <p class="mt-5 max-w-[34ch] text-haze/90">Association des Pyrénées-Orientales, née à 42 Perpignan, pour que chaque femme trouve sa place dans le numérique.</p>
-      <a href={SITE.helloasso} class="btn btn-ice mt-7 !min-h-11 !px-6 !py-2 !text-base">Adhérer sur HelloAsso <span aria-hidden="true">→</span></a>
+      <p class="mt-5 max-w-[34ch] text-haze/90">
+        Association des Pyrénées-Orientales, née à 42 Perpignan, pour que chaque femme trouve sa place dans le
+        numérique.
+      </p>
+      <a href={SITE.helloasso} class="btn btn-ice mt-7 !min-h-11 !px-6 !py-2 !text-base">
+        Adhérer sur HelloAsso <span aria-hidden="true">→</span>
+      </a>
     </div>
 
     <nav aria-labelledby="footer-explore">
-      <p id="footer-explore" class={title}>Explorer</p>
+      <p id="footer-explore" class={title}>
+        Explorer
+      </p>
       <ul class="space-y-0.5">
-        {explore.map((l) => <li><a href={l.href} class={link}>{l.label}</a></li>)}
+        {explore.map((l) => (
+          <li>
+            <a href={l.href} class={link}>
+              {l.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
 
     <div>
       <p class={title}>Nous suivre</p>
       <ul class="space-y-0.5">
-        {SITE.socials.map((s) => <li><a href={s.href} class={link} rel="noopener">{s.label}</a></li>)}
+        {SITE.socials.map((s) => (
+          <li>
+            <a href={s.href} class={link} rel="noopener">
+              {s.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
 
     <div>
       <p class={title}>Contact</p>
       <ul class="space-y-0.5">
-        <li><a href={`mailto:${SITE.email}`} class={link}>{SITE.email}</a></li>
-        <li><a href="/contact/" class={link}>Formulaire de contact</a></li>
+        <li>
+          <a href={`mailto:${SITE.email}`} class={link}>
+            {SITE.email}
+          </a>
+        </li>
+        <li>
+          <a href="/contact/" class={link}>
+            Formulaire de contact
+          </a>
+        </li>
         <li class="pt-1 text-haze/80">Perpignan · Pyrénées-Orientales</li>
       </ul>
     </div>
   </div>
 
   <div class="relative mx-auto flex max-w-[1180px] justify-end px-5 pb-8 sm:px-8">
-    <a href="/nos-actions/#budget" class="group flex items-center gap-4 no-underline" aria-label="Lauréate du Budget participatif de la Région Occitanie : en savoir plus">
-      <span class="text-right text-[13px] leading-snug tracking-[.18em] text-mist uppercase">Avec le soutien de<br /><span class="text-haze/90 group-hover:text-ice">la Région Occitanie</span></span>
-      <Image src={badgeBp} alt="" width={200} class="h-auto w-[150px] rounded-2xl bg-white p-2.5 shadow-[0_12px_30px_rgb(0_0_0/.3)] transition-transform group-hover:-translate-y-0.5 sm:w-[180px]" />
+    <a
+      href="/nos-actions/#budget"
+      class="group flex items-center gap-4 no-underline"
+      aria-label="Lauréate du Budget participatif de la Région Occitanie : en savoir plus"
+    >
+      <span class="text-right text-[13px] leading-snug tracking-[.18em] text-mist uppercase">
+        Avec le soutien de
+        <br />
+        <span class="text-haze/90 group-hover:text-ice">la Région Occitanie</span>
+      </span>
+      <Image
+        src={badgeBp}
+        alt=""
+        width={200}
+        class="h-auto w-[150px] rounded-2xl bg-white p-2.5 shadow-[0_12px_30px_rgb(0_0_0/.3)] transition-transform group-hover:-translate-y-0.5 sm:w-[180px]"
+      />
     </a>
   </div>
 
@@ -54,13 +99,36 @@ const title = 'mb-4 text-[13px] tracking-[.22em] text-mist uppercase';
     <div class="mx-auto flex max-w-[1180px] flex-col gap-3 px-5 py-6 text-[15px] text-haze/80 sm:px-8 md:flex-row md:items-center md:justify-between">
       <ul class="flex flex-wrap items-center gap-x-6 gap-y-1">
         <li>© {year} ProxyGirl's</li>
-        <li><a href="/mentions-legales/" class={link}>Mentions légales</a></li>
+        <li>
+          <a href="/mentions-legales/" class={link}>
+            Mentions légales
+          </a>
+        </li>
         <li>
           <a href={SITE.espaceBureau} class:list={[link, 'inline-flex items-center gap-1.5']}>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Espace bureau</a>
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            Espace bureau
+          </a>
         </li>
       </ul>
-      <p class="m-0">Site conçu et développé par <a href={SITE.eviedev} class="inline-block py-2 text-ice underline underline-offset-4" rel="noopener">EVie Dev</a></p>
+      <p class="m-0">
+        Site conçu et développé par{' '}
+        <a href={SITE.eviedev} class="inline-block py-2 text-ice underline underline-offset-4" rel="noopener">
+          EVie Dev
+        </a>
+      </p>
     </div>
   </div>
 </footer>

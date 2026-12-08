@@ -1,5 +1,12 @@
 ---
-interface Props { class?: string }
+interface Props {
+  class?: string;
+}
 const { class: cls = '' } = Astro.props;
 ---
-<p class:list={['eyebrow', cls]}><span class="dot" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><slot /></p>
+
+<p class:list={['eyebrow', cls]}>
+  <span class="dot" aria-hidden="true"></span>
+  <span class="bar" aria-hidden="true"></span>
+  <slot />
+</p>

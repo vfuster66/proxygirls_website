@@ -1,9 +1,9 @@
 ---
-name: "Margaret Hamilton"
-years: "Née en 1936"
+name: 'Margaret Hamilton'
+years: 'Née en 1936'
 role: "Logiciel de vol d'Apollo"
-intro: "Inventrice du concept de \"software engineering\" et cheffe de l'équipe logiciel d'Apollo"
-bio: "Elle dirige le développement du logiciel de vol des missions Apollo."
+intro: 'Inventrice du concept de "software engineering" et cheffe de l''équipe logiciel d''Apollo'
+bio: 'Elle dirige le développement du logiciel de vol des missions Apollo.'
 description: "Découvrez Margaret Hamilton, cheffe de l'équipe logiciel d'Apollo. Elle a inventé le concept de software engineering et conçu le programme embarqué du module lunaire."
 image: ../../assets/pionnieres/margaret.webp
 mois: 3

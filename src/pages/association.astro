@@ -14,8 +14,17 @@ const faqLd = {
   mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
-<Base title="L'association" description="ProxyGirl's, association de Perpignan fondée par deux femmes en reconversion formées à 42 : notre histoire, nos partenaires et les questions fréquentes." jsonLd={faqLd}>
-  <PageHeader eyebrow="L'association" title="Deux reconversions, une association." intro="Nous sommes passées par là : le doute, le syndrome de l'imposteur, puis le code. ProxyGirl's, c'est la porte que nous aurions aimé trouver." />
+
+<Base
+  title="L'association"
+  description="ProxyGirl's, association de Perpignan fondée par deux femmes en reconversion formées à 42 : notre histoire, nos partenaires et les questions fréquentes."
+  jsonLd={faqLd}
+>
+  <PageHeader
+    eyebrow="L'association"
+    title="Deux reconversions, une association."
+    intro="Nous sommes passées par là : le doute, le syndrome de l'imposteur, puis le code. ProxyGirl's, c'est la porte que nous aurions aimé trouver."
+  />
   <Histoire num={n('histoire')} />
   <Faq num={n('faq')} />
   <Rejoindre num={n('rejoindre')} />

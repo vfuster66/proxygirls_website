@@ -1,7 +1,7 @@
 ---
-name: "Hedy Lamarr"
-years: "1914 – 2000"
-role: "Inventrice du saut de fréquence"
+name: 'Hedy Lamarr'
+years: '1914 – 2000'
+role: 'Inventrice du saut de fréquence'
 intro: "Inventrice du saut de fréquence, technologie à l'origine du Wi-Fi, du Bluetooth et du GPS"
 bio: "Actrice et inventrice, elle co-invente le saut de fréquence, à l'origine du Wi-Fi et du Bluetooth."
 description: "Découvrez Hedy Lamarr, inventrice du saut de fréquence, technologie à l'origine du Wi-Fi, du Bluetooth et du GPS."

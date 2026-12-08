@@ -13,8 +13,16 @@ const agenda = (await getCollection('agenda'))
 const order = ['catalogue', agenda.length && 'agenda', 'rejoindre'].filter(Boolean);
 const n = (id: string) => String(order.indexOf(id) + 1).padStart(2, '0');
 ---
-<Base title="Les ateliers" description="12 ateliers numériques en 3 niveaux, pour les collégiennes, les femmes éloignées du numérique, les étudiantes et les femmes en reconversion, à Perpignan.">
-  <PageHeader eyebrow="Les ateliers" title="Apprendre le numérique, à son rythme." intro="Douze ateliers, chacun en trois niveaux, autour de quatre axes : Junior, Solidarité, Carrière et Lab. On vient comme on est." />
+
+<Base
+  title="Les ateliers"
+  description="12 ateliers numériques en 3 niveaux, pour les collégiennes, les femmes éloignées du numérique, les étudiantes et les femmes en reconversion, à Perpignan."
+>
+  <PageHeader
+    eyebrow="Les ateliers"
+    title="Apprendre le numérique, à son rythme."
+    intro="Douze ateliers, chacun en trois niveaux, autour de quatre axes : Junior, Solidarité, Carrière et Lab. On vient comme on est."
+  />
   <Catalogue num={n('catalogue')} />
   {agenda.length > 0 && <Agenda num={n('agenda')} items={agenda} />}
   <Rejoindre num={n('rejoindre')} />
