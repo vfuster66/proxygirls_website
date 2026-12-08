@@ -1,0 +1,44 @@
+---
+interface Props {
+  num: string;
+}
+const { num } = Astro.props;
+import Eyebrow from './Eyebrow.astro';
+const dots = Array.from({ length: 100 }, (_, i) => i < 24);
+---
+
+<section
+  class="bg-[radial-gradient(ellipse_60%_60%_at_85%_55%,rgb(121_149_174/.28),transparent_60%),linear-gradient(180deg,#232e54_0%,#2c3459_70%,#3d3d62_100%)] px-5 pb-28 sm:px-[6%] sm:pb-36"
+  aria-labelledby="constat-title"
+>
+  <div class="mx-auto grid max-w-[1180px] items-center gap-16 lg:grid-cols-2 lg:gap-24">
+    <div class="reveal">
+      <Eyebrow class="text-mist">{num} · Le constat</Eyebrow>
+      <h2 id="constat-title" class="mt-6">
+        <span class="block text-[120px] leading-[.86] text-ice [text-shadow:0_0_60px_rgb(183_239_246/.35)] sm:text-[200px]">
+          <span data-count="24" data-count-with="constat-grille" data-count-delay="800" data-count-duration="1440">
+            24
+          </span>{' '}
+          %
+        </span>
+        <span class="mt-6 block max-w-[480px] text-2xl leading-snug sm:text-[28px]">
+          des personnes qui exercent un métier du numérique en France sont des femmes.
+        </span>
+      </h2>
+      <p class="mt-3 text-sm tracking-wider text-mist">Source : Insee, Métiers du numérique, données 2023</p>
+    </div>
+    <div
+      id="constat-grille"
+      class="reveal grid w-full max-w-[300px] grid-cols-10 gap-2 sm:max-w-[520px] justify-self-center sm:gap-3"
+      role="img"
+      aria-label="Sur 100 personnes qui travaillent dans le numérique, 24 sont des femmes"
+    >
+      {dots.map((on, i) => (
+        <span
+          class:list={['dot-pop aspect-square rounded-full bg-steel/30', on && 'dot-on']}
+          style={`--pop:${(i * 0.008).toFixed(3)}s;--on:${(0.5 + i * 0.06).toFixed(2)}s`}
+        ></span>
+      ))}
+    </div>
+  </div>
+</section>

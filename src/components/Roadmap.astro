@@ -1,0 +1,35 @@
+---
+interface Props {
+  num: string;
+}
+const { num } = Astro.props;
+import Eyebrow from './Eyebrow.astro';
+import { ROADMAP } from '../data/site';
+---
+
+<section class="bg-plum px-5 py-24 sm:px-[6%] sm:py-32" aria-labelledby="roadmap-title">
+  <div class="mx-auto max-w-[1180px]">
+    <div class="reveal">
+      <Eyebrow class="text-mist">{num} · Feuille de route</Eyebrow>
+      <h2 id="roadmap-title" class="mt-5 mb-14 text-4xl leading-[1.05] sm:mb-18 sm:text-[56px]">
+        2027, une première action concrète sur chaque axe.
+      </h2>
+    </div>
+    <div
+      class="relative mb-10 hidden h-px bg-[linear-gradient(90deg,rgb(183_239_246/.1),#b7eff6,rgb(183_239_246/.1))] sm:block"
+      data-inview
+      aria-hidden="true"
+    >
+      <span class="travel"></span>
+    </div>
+    <ol class="stagger grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {ROADMAP.map((r) => (
+        <li class="reveal border-l border-ice/30 pl-5 sm:border-0 sm:pl-0">
+          <p class="text-[13px] tracking-[.2em] text-mist uppercase">{r.when}</p>
+          <h3 class="mt-3 mb-2 text-3xl">{r.title}</h3>
+          <p class="text-haze/80">{r.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

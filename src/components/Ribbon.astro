@@ -1,0 +1,28 @@
+---
+const words = [
+  'Junior',
+  'Solidarité',
+  'Carrière',
+  'Lab',
+  'Orientation',
+  'Reconversion',
+  'Mentorat',
+  'Cybersécurité',
+  'Intelligence artificielle',
+  'Entraide',
+];
+const line = words.join('  ◆  ') + '  ◆  ';
+---
+
+<div class="overflow-hidden border-y border-ice/15 py-5 text-mist" aria-hidden="true">
+  <div class="marquee flex w-max text-[15px] tracking-[.3em] whitespace-pre uppercase">
+    <span class="pr-14">
+      {line}
+      {line}
+    </span>
+    <span class="pr-14">
+      {line}
+      {line}
+    </span>
+  </div>
+</div>

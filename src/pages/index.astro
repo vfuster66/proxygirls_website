@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Ribbon from '../components/Ribbon.astro';
+import Manifeste from '../components/Manifeste.astro';
+import Constat from '../components/Constat.astro';
+import Axes from '../components/Axes.astro';
+import Pionnieres from '../components/Pionnieres.astro';
+import Decouvrir from '../components/Decouvrir.astro';
+import Rejoindre from '../components/Rejoindre.astro';
+import { SITE } from '../data/site';
+
+const order = ['manifeste', 'constat', 'pionnieres', 'axes', 'decouvrir', 'rejoindre'];
+const n = (id: string) => String(order.indexOf(id) + 1).padStart(2, '0');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: "ProxyGirl's",
+  alternateName: SITE.slogan,
+  description: SITE.description,
+  url: 'https://www.proxygirls.fr/',
+  logo: new URL('/og-image.png', Astro.site).href,
+  email: SITE.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Perpignan', addressRegion: 'Occitanie', addressCountry: 'FR' },
+  areaServed: 'Pyrénées-Orientales',
+  sameAs: [...SITE.socials.map((s) => s.href), SITE.helloasso],
+};
+---
+
+<Base overlayHeader jsonLd={jsonLd}>
+  <Hero />
+  <Ribbon />
+  <Manifeste num={n('manifeste')} />
+  <Constat num={n('constat')} />
+  <Pionnieres num={n('pionnieres')} />
+  <Axes num={n('axes')} />
+  <Decouvrir num={n('decouvrir')} />
+  <Rejoindre num={n('rejoindre')} />
+</Base>

@@ -1,0 +1,39 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { FAQ } from '../data/faq';
+interface Props {
+  num: string;
+}
+const { num } = Astro.props;
+---
+
+<section
+  id="faq"
+  class="on-light scroll-mt-6 bg-mist px-5 py-24 text-navy sm:px-[6%] sm:py-32"
+  aria-labelledby="faq-title"
+>
+  <div class="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
+    <div class="reveal">
+      <Eyebrow class="text-plum">{num} · Questions fréquentes</Eyebrow>
+      <h2 id="faq-title" class="mt-5 text-4xl leading-[1.05] sm:text-[54px]">
+        Vous vous demandez peut-être…
+      </h2>
+    </div>
+    <div class="stagger flex flex-col gap-3">
+      {FAQ.map((item) => (
+        <details class="reveal group rounded-2xl border border-line bg-snow px-6 open:shadow-[0_16px_40px_rgb(35_46_84/.1)]">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-xl [&::-webkit-details-marker]:hidden">
+            {item.q}
+            <span
+              class="grid size-8 shrink-0 place-items-center rounded-full border border-line text-plum transition-transform group-open:rotate-45"
+              aria-hidden="true"
+            >
+              +
+            </span>
+          </summary>
+          <p class="pb-6 text-lg text-soft">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,124 @@
+---
+interface Props {
+  num: string;
+}
+const { num } = Astro.props;
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Eyebrow from './Eyebrow.astro';
+
+const all = (await getCollection('pionnieres')).sort((a, b) => a.data.mois - b.data.mois);
+// « Femme du mois » calculée au moment du build (un build automatique a lieu chaque 1er du mois).
+const month = Number(
+  new Intl.DateTimeFormat('fr-FR', { month: 'numeric', timeZone: 'Europe/Paris' }).format(new Date()),
+);
+const monthName = new Intl.DateTimeFormat('fr-FR', { month: 'long', timeZone: 'Europe/Paris' }).format(new Date());
+const featured = all.find((p) => p.data.mois === month) ?? all[0];
+---
+
+<section
+  id="pionnieres"
+  class="on-light scroll-mt-6 bg-dawn px-5 py-24 text-navy sm:px-[6%] sm:py-36"
+  aria-labelledby="pionnieres-title"
+>
+  <div class="mx-auto max-w-[1180px]" data-picker>
+    <div class="reveal mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-14">
+      <div>
+        <Eyebrow class="text-plum">{num} · Les pionnières</Eyebrow>
+        <h2 id="pionnieres-title" class="mt-5 max-w-[720px] text-4xl leading-[1.04] sm:text-[64px]">
+          Elles ont inventé le numérique.
+        </h2>
+      </div>
+      <p class="max-w-[340px] text-soft">Chaque mois, une femme qui a façonné notre monde. Choisissez un portrait.</p>
+    </div>
+
+    <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
+      <div>
+        {all.map((p) => {
+          const isFeatured = p.id === featured.id;
+          return (
+            <div
+              id={`pionniere-${p.id}`}
+              role="tabpanel"
+              aria-labelledby={`thumb-${p.id}`}
+              hidden={!isFeatured}
+              class="panel-in grid items-end gap-8 sm:grid-cols-2"
+            >
+              <div class="relative">
+                <Image
+                  src={p.data.image}
+                  alt={`Portrait de ${p.data.name}`}
+                  width={520}
+                  class="block aspect-[4/5] w-full rounded-[28px] object-cover shadow-[0_30px_70px_rgb(35_46_84/.25)]"
+                />
+              </div>
+              <div class="flex flex-col gap-3.5 pb-2">
+                {isFeatured && (
+                  <p class="self-start rounded-full bg-navy px-3.5 py-2 text-xs tracking-[.16em] text-ice uppercase">
+                    Femme du mois · {monthName}
+                  </p>
+                )}
+                <p class="text-[13px] tracking-[.2em] text-plum uppercase">{p.data.years}</p>
+                <h3 class="text-4xl leading-none sm:text-[44px]">{p.data.name}</h3>
+                <p class="text-lg text-soft">{p.data.bio}</p>
+                <a href={`/pionnieres/${p.id}/`} class="text-navy underline underline-offset-4">
+                  Lire son portrait<span class="sr-only"> : {p.data.name}</span> <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div>
+        <div role="tablist" aria-label="Choisir une pionnière" class="grid grid-cols-4 gap-3 sm:gap-3.5">
+          {all.map((p) => (
+            <button
+              type="button"
+              role="tab"
+              id={`thumb-${p.id}`}
+              aria-controls={`pionniere-${p.id}`}
+              aria-selected={p.id === featured.id ? 'true' : 'false'}
+              tabindex={p.id === featured.id ? 0 : -1}
+              aria-label={p.data.name}
+              class="aspect-square cursor-pointer overflow-hidden rounded-2xl outline-1 outline-navy/15 grayscale-[.7] brightness-90 transition duration-300 hover:-translate-y-1 hover:grayscale-0 hover:brightness-100 aria-selected:outline-2 aria-selected:outline-navy aria-selected:grayscale-0 aria-selected:brightness-100 aria-selected:shadow-[0_0_30px_rgb(121_149_174/.6)]"
+            >
+              <Image src={p.data.image} alt="" width={160} class="size-full object-cover" />
+            </button>
+          ))}
+        </div>
+        <p class="mt-6 text-center">
+          <a href="/pionnieres/" class="inline-block py-2 text-navy underline underline-offset-4">
+            Toutes les pionnières <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-picker]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls')!);
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const step: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 };
+        if (e.key in step) {
+          e.preventDefault();
+          select(tabs[(i + step[e.key] + tabs.length) % tabs.length], true);
+        }
+      });
+    });
+  });
+</script>

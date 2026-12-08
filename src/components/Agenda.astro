@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import Eyebrow from './Eyebrow.astro';
+interface Props {
+  num: string;
+  items: Awaited<ReturnType<typeof getCollection<'agenda'>>>;
+}
+const { num, items } = Astro.props;
+const day = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', timeZone: 'Europe/Paris' });
+const month = new Intl.DateTimeFormat('fr-FR', { month: 'short', timeZone: 'Europe/Paris' });
+const full = new Intl.DateTimeFormat('fr-FR', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Paris',
+});
+---
+
+<section
+  id="agenda"
+  class="scroll-mt-6 bg-[linear-gradient(180deg,#232e54_0%,#2c3459_100%)] px-5 pb-24 sm:px-[6%] sm:pb-32"
+  aria-labelledby="agenda-title"
+>
+  <div class="mx-auto max-w-[1180px]">
+    <Eyebrow class="reveal text-mist">{num} · Agenda</Eyebrow>
+    <h2 id="agenda-title" class="reveal mt-5 mb-10 text-4xl leading-[1.04] sm:text-[54px]">
+      Prochains rendez-vous.
+    </h2>
+    <ul class="stagger grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {items.map(({ data }) => (
+        <li class="reveal glass flex gap-5 rounded-3xl p-6">
+          <p class="flex w-16 shrink-0 flex-col items-center rounded-2xl bg-ice/15 py-3 text-ice" aria-hidden="true">
+            <span class="text-3xl leading-none">{day.format(data.date)}</span>
+            <span class="text-sm tracking-[.16em] uppercase">{month.format(data.date)}</span>
+          </p>
+          <div class="flex flex-col gap-1.5">
+            {data.axe && <p class="text-[13px] tracking-[.2em] text-mist uppercase">{data.axe}</p>}
+            <h3 class="text-2xl leading-tight">{data.titre}</h3>
+            <p class="text-haze">
+              <span class="sr-only">Le </span>
+              <time datetime={data.date.toISOString().slice(0, 10)}>{full.format(data.date)}</time>
+              {data.heure && `, ${data.heure}`}
+            </p>
+            <p class="text-haze">{data.lieu}</p>
+            {data.inscription && (
+              <a
+                href={data.inscription}
+                class="mt-1 inline-block py-1 text-ice underline underline-offset-4"
+                rel="noopener"
+              >
+                S'inscrire<span class="sr-only"> : {data.titre}</span> <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,112 @@
+---
+interface Props {
+  num: string;
+}
+const { num } = Astro.props;
+import Eyebrow from './Eyebrow.astro';
+import { AXES } from '../data/site';
+---
+
+<section id="axes" class="scroll-mt-6 bg-dusk px-5 py-24 sm:px-[6%] sm:py-36" aria-labelledby="axes-title">
+  <div class="mx-auto max-w-[1180px]">
+    <div class="reveal mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
+      <div>
+        <Eyebrow class="text-ice">{num} · Nos quatre axes</Eyebrow>
+        <h2 id="axes-title" class="mt-5 max-w-[760px] text-4xl leading-[1.04] sm:text-[64px]">
+          Quatre axes, pour chaque âge et chaque parcours.
+        </h2>
+      </div>
+      <p class="max-w-[340px] text-haze">
+        Choisissez un axe pour découvrir à qui il s'adresse et ce qui arrive en 2027.
+      </p>
+    </div>
+
+    <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-16" data-tabs>
+      <div role="tablist" aria-label="Nos quatre axes" class="flex flex-col border-b border-ice/20">
+        {AXES.map((a, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${a.id}`}
+            aria-controls={`panel-${a.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="tab group flex w-full cursor-pointer items-baseline gap-6 border-t border-ice/20 px-1 py-5 text-left text-haze/60 transition-all duration-300 hover:pl-3 hover:text-snow aria-selected:pl-3 aria-selected:text-snow"
+          >
+            <span class="w-8 text-base text-mist group-aria-selected:text-ice">{a.num}</span>
+            <span class="text-4xl leading-tight sm:text-[46px]">{a.name}</span>
+          </button>
+        ))}
+      </div>
+
+      {AXES.map((a, i) => (
+        <div
+          role="tabpanel"
+          id={`panel-${a.id}`}
+          aria-labelledby={`tab-${a.id}`}
+          tabindex="0"
+          hidden={i !== 0}
+          class="panel-in glass flex min-h-[420px] flex-col gap-6 rounded-[32px] p-7 sm:p-11"
+        >
+          <div class="flex items-start justify-between gap-4">
+            <p class="text-[13px] tracking-[.2em] text-ice uppercase">{a.public}</p>
+            <span class="text-7xl leading-[.8] text-ice/25 sm:text-8xl" aria-hidden="true">
+              {a.num}
+            </span>
+          </div>
+          <p class="text-2xl leading-snug sm:text-[30px]">{a.pitch}</p>
+          <ul class="flex flex-wrap gap-2.5" aria-label="Thèmes abordés">
+            {a.tags.map((t) => (
+              <li class="rounded-full border border-ice/50 bg-ice/10 px-4 py-2 text-[15px]">{t}</li>
+            ))}
+          </ul>
+          <div class="mt-auto flex flex-wrap items-baseline justify-between gap-3 border-t border-ice/25 pt-6">
+            <p>
+              <span class="block text-[13px] tracking-[.2em] text-mist uppercase">En 2027 · {a.when}</span>
+              <span class="text-2xl">{a.action}</span>
+            </p>
+            <a href="/ateliers/#ateliers" class="text-ice underline-offset-4 hover:underline">
+              Voir les ateliers <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls')!);
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      // À la souris, le survol suffit à changer de carte (au toucher, on garde le clic).
+      tab.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') select(tab);
+      });
+      tab.addEventListener('keydown', (e) => {
+        const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        if (e.key in keys) {
+          e.preventDefault();
+          select(tabs[(i + keys[e.key] + tabs.length) % tabs.length], true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          select(tabs[0], true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          select(tabs[tabs.length - 1], true);
+        }
+      });
+    });
+  });
+</script>

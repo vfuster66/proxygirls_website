@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Catalogue from '../components/Catalogue.astro';
+import Agenda from '../components/Agenda.astro';
+import Rejoindre from '../components/Rejoindre.astro';
+
+const today = new Date(new Date().toDateString());
+const agenda = (await getCollection('agenda'))
+  .filter((e) => e.data.date >= today)
+  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+const order = ['catalogue', agenda.length && 'agenda', 'rejoindre'].filter(Boolean);
+const n = (id: string) => String(order.indexOf(id) + 1).padStart(2, '0');
+---
+
+<Base
+  title="Les ateliers"
+  description="12 ateliers numériques en 3 niveaux, pour les collégiennes, les femmes éloignées du numérique, les étudiantes et les femmes en reconversion, à Perpignan."
+>
+  <PageHeader
+    eyebrow="Les ateliers"
+    title="Apprendre le numérique, à son rythme."
+    intro="Douze ateliers, chacun en trois niveaux, autour de quatre axes : Junior, Solidarité, Carrière et Lab. On vient comme on est."
+  />
+  <Catalogue num={n('catalogue')} />
+  {agenda.length > 0 && <Agenda num={n('agenda')} items={agenda} />}
+  <Rejoindre num={n('rejoindre')} />
+</Base>

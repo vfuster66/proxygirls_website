@@ -1,0 +1,101 @@
+---
+import Eyebrow from './Eyebrow.astro';
+interface Props {
+  num: string;
+}
+const { num } = Astro.props;
+// Pas de photo : chaque porte a son visuel graphique, dans les dégradés de la charte.
+const cards = [
+  {
+    href: '/ateliers/',
+    kicker: '12 ateliers · 3 niveaux',
+    title: 'Les ateliers',
+    text: 'Du premier smartphone à son propre assistant IA, et les prochains rendez-vous.',
+    bg: 'bg-[linear-gradient(140deg,#232e54_0%,#2c3459_55%,#514b69_100%)]',
+    icon: 'code',
+  },
+  {
+    href: '/nos-actions/',
+    kicker: 'Déjà fait · à venir',
+    title: 'Nos actions',
+    text: 'Barcelone, France Bleu, BPCE-SI, Webedia, le budget participatif et la feuille de route 2027.',
+    bg: 'bg-[linear-gradient(140deg,#7995ae_0%,#9dc5d0_55%,#b7eff6_100%)]',
+    icon: 'route',
+  },
+  {
+    href: '/association/',
+    kicker: 'Qui sommes-nous',
+    title: "L'association",
+    text: 'Notre histoire, nos partenaires et les réponses à vos questions.',
+    bg: 'bg-[linear-gradient(140deg,#514b69_0%,#7995ae_100%)]',
+    icon: 'hands',
+  },
+];
+---
+
+<section class="on-light bg-mist px-5 py-24 text-navy sm:px-[6%] sm:py-32" aria-labelledby="decouvrir-title">
+  <div class="mx-auto max-w-[1180px]">
+    <Eyebrow class="reveal text-plum">{num} · Pour aller plus loin</Eyebrow>
+    <h2 id="decouvrir-title" class="reveal mt-5 mb-12 max-w-[760px] text-4xl leading-[1.04] sm:text-[64px]">
+      Tout ProxyGirl's, en trois portes.
+    </h2>
+    <ul class="stagger grid gap-5 md:grid-cols-3">
+      {cards.map((c) => (
+        <li class="reveal">
+          <a
+            href={c.href}
+            class="lift group flex h-full flex-col overflow-hidden rounded-[28px] bg-snow text-navy no-underline shadow-[0_20px_50px_rgb(35_46_84/.12)]"
+          >
+            <span
+              class:list={['relative grid aspect-[16/9] place-items-center overflow-hidden', c.bg]}
+              aria-hidden="true"
+            >
+              <span class="absolute inset-0 bg-[linear-gradient(rgb(183_239_246/.08)_1px,transparent_1px),linear-gradient(90deg,rgb(183_239_246/.08)_1px,transparent_1px)] bg-[size:28px_28px]"></span>
+              <span class="absolute -right-10 -bottom-10 size-48 rounded-full bg-[radial-gradient(circle,rgb(183_239_246/.55),transparent_65%)] transition-transform duration-700 group-hover:scale-125"></span>
+              <svg
+                viewBox="0 0 64 64"
+                class="relative size-20 text-snow drop-shadow-[0_0_18px_rgb(183_239_246/.8)] transition-transform duration-500 group-hover:-translate-y-1"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                {c.icon === 'code' && (
+                  <>
+                    <rect x="8" y="12" width="48" height="36" rx="5" />
+                    <path d="M26 25l-7 7 7 7M38 25l7 7-7 7M34 22l-4 20" />
+                    <path d="M24 56h16" />
+                  </>
+                )}
+                {c.icon === 'route' && (
+                  <>
+                    <circle cx="14" cy="48" r="5" />
+                    <circle cx="50" cy="16" r="5" />
+                    <path d="M19 48h18a8 8 0 0 0 0-16H27a8 8 0 0 1 0-16h18" />
+                    <path d="M48 40l4 4-4 4" />
+                  </>
+                )}
+                {c.icon === 'hands' && (
+                  <>
+                    <circle cx="22" cy="20" r="7" />
+                    <circle cx="42" cy="20" r="7" />
+                    <path d="M8 52c0-9 6-16 14-16s14 7 14 16M28 52c0-9 6-16 14-16s14 7 14 16" />
+                  </>
+                )}
+              </svg>
+            </span>
+            <span class="flex flex-1 flex-col gap-2 p-7">
+              <span class="text-[13px] tracking-[.2em] text-plum uppercase">{c.kicker}</span>
+              <span class="text-3xl leading-tight">{c.title}</span>
+              <span class="text-soft">{c.text}</span>
+              <span class="mt-auto pt-3 text-navy underline underline-offset-4">
+                Découvrir <span aria-hidden="true">→</span>
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
