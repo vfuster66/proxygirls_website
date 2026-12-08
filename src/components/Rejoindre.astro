@@ -1,9 +1,9 @@
 ---
 import { getImage } from 'astro:assets';
-import handLeft from '../assets/brand/hand-left.jpg';
+import hand from '../assets/brand/hand-right.jpg';
 import Eyebrow from './Eyebrow.astro';
 import { SITE } from '../data/site';
-const bg = await getImage({ src: handLeft, format: 'webp', width: 1600, quality: 80 });
+const bg = await getImage({ src: hand, format: 'webp', width: 1600, quality: 80 });
 const options = [
   { kicker: "Je m'engage", label: 'Adhérer sur HelloAsso', href: SITE.helloasso, strong: true },
   { kicker: 'Je découvre', label: 'Participer à un atelier', href: '/?sujet=atelier#contact' },
@@ -11,7 +11,10 @@ const options = [
 ];
 ---
 <section id="rejoindre" class="relative isolate scroll-mt-6 overflow-hidden bg-night" aria-labelledby="contact-title">
-  <div class="hand-bg hand-left kenburns absolute inset-0 -z-20 bg-cover bg-[30%_center]" style={`background-image:url(${bg.src})`} aria-hidden="true"></div>
+  {/* Même main et même cadrage que l'accueil, en miroir : la main du haut tend vers la gauche, celle du bas vers la droite */}
+  <div class="absolute inset-0 -z-20 -scale-x-100" aria-hidden="true">
+    <div class="hand-bg hand-right kenburns absolute inset-0 bg-cover bg-[70%_center]" style={`background-image:url(${bg.src})`}></div>
+  </div>
   <div class="absolute inset-0 -z-10 bg-[linear-gradient(262deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.92)_55%,rgb(35_46_84/.55)_100%),linear-gradient(180deg,#1b2346_0%,rgb(27_35_70/0)_18%)] md:bg-[linear-gradient(262deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.88)_40%,rgb(35_46_84/.2)_66%,rgb(35_46_84/0)_80%),linear-gradient(180deg,#1b2346_0%,rgb(27_35_70/0)_18%)]" aria-hidden="true"></div>
   <div class="flex justify-end px-5 pt-32 pb-24 sm:px-[6%] sm:pt-40 sm:pb-32">
     <div class="flex w-full max-w-[640px] flex-col gap-5">
