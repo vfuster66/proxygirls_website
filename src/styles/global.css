@@ -249,7 +249,9 @@
     mask-image: radial-gradient(ellipse 48% 46% at 74% 50%, #000 58%, transparent 100%);
   }
   .hand-left {
-    background-position: left -4% center;
-    mask-image: radial-gradient(ellipse 48% 46% at 26% 50%, #000 58%, transparent 100%);
+    /* Main du bas plus discrète que celle du haut ; le masque reste dans l'image pour n'en montrer aucun bord */
+    background-size: auto 60%;
+    background-position: left 2% center;
+    mask-image: radial-gradient(ellipse 30% 27% at 32% 50%, #000 50%, transparent 100%);
   }
 }
