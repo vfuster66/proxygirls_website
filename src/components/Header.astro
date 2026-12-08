@@ -55,7 +55,12 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
         </svg>
       </button>
     </div>
-    <nav id="menu-mobile" aria-label="Menu" class="glass mt-2 hidden rounded-3xl p-4 lg:hidden" data-menu>
+    <nav
+      id="menu-mobile"
+      aria-label="Menu"
+      class="mt-2 hidden rounded-3xl border border-ice/25 bg-night/97 p-4 shadow-[0_24px_60px_rgb(0_0_0/.45)] backdrop-blur-xl lg:hidden"
+      data-menu
+    >
       <ul class="flex flex-col">
         {links.map((l) => (
           <li>

@@ -10,7 +10,7 @@ import Decouvrir from '../components/Decouvrir.astro';
 import Rejoindre from '../components/Rejoindre.astro';
 import { SITE } from '../data/site';
 
-const order = ['manifeste', 'constat', 'pionnieres', 'axes', 'decouvrir', 'rejoindre'];
+const order = ['manifeste', 'constat', 'pionnieres', 'axes', 'rejoindre'];
 const n = (id: string) => String(order.indexOf(id) + 1).padStart(2, '0');
 
 const jsonLd = {
@@ -35,6 +35,6 @@ const jsonLd = {
   <Constat num={n('constat')} />
   <Pionnieres num={n('pionnieres')} />
   <Axes num={n('axes')} />
-  <Decouvrir num={n('decouvrir')} />
+  <Decouvrir />
   <Rejoindre num={n('rejoindre')} />
 </Base>
