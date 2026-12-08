@@ -6,7 +6,7 @@ export const SITE = {
   email: 'contact@proxygirls.fr',
   helloasso: 'https://www.helloasso.com/associations/proxygirl-s',
   espaceBureau: 'https://espace.proxygirls.fr',
-  eviedev: '#', // TODO : adresse du site d'EVie Dev
+  eviedev: 'https://eviedev.fr/',
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/proxygirl-s' },
     { label: 'Instagram', href: 'https://www.instagram.com/proxygirls66' },

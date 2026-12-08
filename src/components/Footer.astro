@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import logoWhite from '../assets/brand/logo-white.png';
 import { SITE } from '../data/site';
 const year = new Date().getFullYear();
-const hasEvieUrl = SITE.eviedev && SITE.eviedev !== '#';
 const explore = [
   { href: '/pionnieres/', label: 'Les pionnières' },
   { href: '/#axes', label: 'Nos actions' },
@@ -59,9 +58,7 @@ const title = 'mb-4 text-[13px] tracking-[.22em] text-mist uppercase';
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Espace bureau</a>
         </li>
       </ul>
-      <p class="m-0">Site conçu et développé par {hasEvieUrl
-        ? <a href={SITE.eviedev} class="text-ice underline underline-offset-4" rel="noopener">EVie Dev</a>
-        : <span class="text-ice">EVie Dev</span>}</p>
+      <p class="m-0">Site conçu et développé par <a href={SITE.eviedev} class="inline-block py-2 text-ice underline underline-offset-4" rel="noopener">EVie Dev</a></p>
     </div>
   </div>
 </footer>
