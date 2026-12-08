@@ -16,6 +16,7 @@ export const SITE = {
 
 /** Navigation principale (en-tête et pied de page). */
 export const NAV = [
+  { href: '/', label: 'Accueil' },
   { href: '/ateliers/', label: 'Ateliers' },
   { href: '/nos-actions/', label: 'Nos actions' },
   { href: '/pionnieres/', label: 'Pionnières' },
