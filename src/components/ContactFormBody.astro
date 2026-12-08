@@ -7,26 +7,26 @@ const subjects = [
   ['partenariat', 'Devenir partenaire'],
   ['presse', 'Presse'],
 ];
-const field = 'w-full rounded-2xl border border-line bg-white px-4 py-3 text-lg text-navy placeholder:text-steel focus:border-navy focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy';
+const field = 'w-full rounded-2xl border border-ice/25 bg-night/60 px-4 py-3 text-lg text-snow placeholder:text-steel transition-colors hover:border-ice/50 focus:border-ice focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ice aria-[invalid=true]:border-[#ffb4b4]';
 ---
 <form action="/contact.php" method="post" class="grid gap-5 sm:grid-cols-2" data-contact novalidate>
   <div class="flex flex-col gap-2">
-    <label for="cf-nom" class="text-lg">Nom <span aria-hidden="true">*</span></label>
+    <label for="cf-nom" class="text-lg text-haze">Nom <span aria-hidden="true">*</span></label>
     <input id="cf-nom" name="nom" type="text" autocomplete="name" required maxlength="100" class={field} />
   </div>
   <div class="flex flex-col gap-2">
-    <label for="cf-email" class="text-lg">Email <span aria-hidden="true">*</span></label>
+    <label for="cf-email" class="text-lg text-haze">Email <span aria-hidden="true">*</span></label>
     <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254" class={field} />
   </div>
   <div class="flex flex-col gap-2 sm:col-span-2">
-    <label for="cf-sujet" class="text-lg">Sujet</label>
-    <select id="cf-sujet" name="sujet" class={field}>
+    <label for="cf-sujet" class="text-lg text-haze">Sujet</label>
+    <select id="cf-sujet" name="sujet" class:list={[field, '[&>option]:bg-night']}>
       {subjects.map(([v, l]) => <option value={v}>{l}</option>)}
     </select>
   </div>
   <div class="flex flex-col gap-2 sm:col-span-2">
-    <label for="cf-message" class="text-lg">Message <span aria-hidden="true">*</span></label>
-    <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="5000" class={field}></textarea>
+    <label for="cf-message" class="text-lg text-haze">Message <span aria-hidden="true">*</span></label>
+    <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="5000" class={field}></textarea>
   </div>
   <!-- Champ piège pour les robots : invisible et ignoré des lecteurs d'écran -->
   <div class="absolute -left-[9999px]" aria-hidden="true">
@@ -35,13 +35,13 @@ const field = 'w-full rounded-2xl border border-line bg-white px-4 py-3 text-lg 
   </div>
   <input type="hidden" name="t" value="" />
   <div class="flex items-start gap-3 sm:col-span-2">
-    <input id="cf-consent" name="consentement" type="checkbox" value="oui" required class="mt-1.5 size-5 shrink-0 accent-navy" />
-    <label for="cf-consent" class="text-soft">J'accepte que ProxyGirl's utilise ces informations uniquement pour me répondre. Elles ne sont ni stockées sur le site ni transmises à des tiers. <a href="/mentions-legales/" class="text-navy underline underline-offset-4">En savoir plus</a></label>
+    <input id="cf-consent" name="consentement" type="checkbox" value="oui" required class="mt-1.5 size-5 shrink-0 accent-ice" />
+    <label for="cf-consent" class="text-haze">J'accepte que ProxyGirl's utilise ces informations uniquement pour me répondre. Elles ne sont ni stockées sur le site ni transmises à des tiers. <a href="/mentions-legales/" class="text-ice underline underline-offset-4">En savoir plus</a></label>
   </div>
-  <p class="text-sm text-soft sm:col-span-2"><span aria-hidden="true">*</span> Champs obligatoires</p>
+  <p class="text-sm text-mist sm:col-span-2"><span aria-hidden="true">*</span> Champs obligatoires</p>
   <div class="flex flex-wrap items-center gap-4 sm:col-span-2">
-    <button type="submit" class="btn btn-navy">Envoyer le message <span aria-hidden="true">→</span></button>
-    <p class="m-0 text-lg" role="status" aria-live="polite" data-status></p>
+    <button type="submit" class="btn btn-ice">Envoyer le message <span aria-hidden="true">→</span></button>
+    <p class="m-0 text-lg text-ice" role="status" aria-live="polite" data-status></p>
   </div>
 </form>
 

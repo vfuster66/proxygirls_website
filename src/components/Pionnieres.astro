@@ -11,7 +11,7 @@ const month = Number(new Intl.DateTimeFormat('fr-FR', { month: 'numeric', timeZo
 const monthName = new Intl.DateTimeFormat('fr-FR', { month: 'long', timeZone: 'Europe/Paris' }).format(new Date());
 const featured = all.find((p) => p.data.mois === month) ?? all[0];
 ---
-<section id="pionnieres" class="on-light scroll-mt-6 bg-paper px-5 py-24 text-navy sm:px-[6%] sm:py-36" aria-labelledby="pionnieres-title">
+<section id="pionnieres" class="on-light scroll-mt-6 bg-dawn px-5 py-24 text-navy sm:px-[6%] sm:py-36" aria-labelledby="pionnieres-title">
   <div class="mx-auto max-w-[1180px]" data-picker>
     <div class="reveal mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-14">
       <div>

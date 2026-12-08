@@ -6,7 +6,7 @@ import Eyebrow from './Eyebrow.astro';
 const ateliers = await getCollection('ateliers');
 const filters = ['Tous', 'Junior', 'Solidarité', 'Carrière', 'Lab'];
 ---
-<section id="ateliers" class="grid-lines scroll-mt-6 bg-night px-5 py-24 sm:px-[6%] sm:py-36" aria-labelledby="ateliers-title">
+<section id="ateliers" class="grid-lines scroll-mt-6 bg-deep px-5 py-24 sm:px-[6%] sm:py-36" aria-labelledby="ateliers-title">
   <div class="mx-auto max-w-[1180px]" data-catalogue>
     <div class="reveal mb-10 flex flex-wrap items-end justify-between gap-6">
       <div>
@@ -28,9 +28,9 @@ const filters = ['Tous', 'Junior', 'Solidarité', 'Carrière', 'Lab'];
     </div>
     <p class="sr-only" aria-live="polite" data-count></p>
 
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <ul class="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {ateliers.map(({ data }) => (
-        <li data-axe={data.axe} class="glass lift flex flex-col sm:min-h-[210px] gap-3 rounded-3xl p-6">
+        <li data-axe={data.axe} class="reveal glass lift flex flex-col sm:min-h-[210px] gap-3 rounded-3xl p-6">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs tracking-[.2em] text-ice uppercase">{data.axe}</span>
             <span class="rounded-full border border-ice/35 px-2.5 py-1 text-[13px] text-haze">3 niveaux</span>
@@ -42,7 +42,7 @@ const filters = ['Tous', 'Junior', 'Solidarité', 'Carrière', 'Lab'];
     </ul>
 
     <div class="mt-10 flex flex-wrap items-center gap-4">
-      <a class="btn btn-ice" href="#contact" data-sujet="organiser">Organiser un atelier chez vous <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ice" href="/contact/?sujet=organiser">Organiser un atelier chez vous <span aria-hidden="true">→</span></a>
       <p class="text-[17px] text-haze">Écoles, associations, centres sociaux, entreprises.</p>
     </div>
   </div>

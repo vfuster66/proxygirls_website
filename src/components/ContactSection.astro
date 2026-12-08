@@ -1,0 +1,31 @@
+---
+import ContactFormBody from './ContactFormBody.astro';
+import { SITE } from '../data/site';
+---
+<section id="contact" class="bg-deep scroll-mt-6 px-5 pt-12 pb-28 sm:px-[6%] sm:pt-16 sm:pb-40" aria-labelledby="contact-form-title">
+  <div class="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+    <div class="reveal flex flex-col gap-8">
+      <div>
+        <h2 id="contact-form-title" class="text-4xl leading-tight sm:text-5xl">Écrivez-nous</h2>
+        <p class="mt-4 text-lg text-haze">On lit tout, et on répond vite. Choisissez un sujet pour que votre message arrive à la bonne personne.</p>
+      </div>
+      <dl class="flex flex-col gap-5">
+        <div>
+          <dt class="text-[13px] tracking-[.2em] text-mist uppercase">Email</dt>
+          <dd><a href={`mailto:${SITE.email}`} class="inline-block py-1 text-xl text-snow underline underline-offset-4 hover:text-ice">{SITE.email}</a></dd>
+        </div>
+        <div>
+          <dt class="text-[13px] tracking-[.2em] text-mist uppercase">Où</dt>
+          <dd class="text-xl">Perpignan · Pyrénées-Orientales</dd>
+        </div>
+        <div>
+          <dt class="text-[13px] tracking-[.2em] text-mist uppercase">Adhérer</dt>
+          <dd><a href={SITE.helloasso} class="inline-block py-1 text-xl text-ice underline underline-offset-4">Sur HelloAsso <span aria-hidden="true">→</span></a></dd>
+        </div>
+      </dl>
+    </div>
+    <div class="reveal glass rounded-[28px] p-6 sm:p-9">
+      <ContactFormBody />
+    </div>
+  </div>
+</section>

@@ -2,32 +2,92 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Eyebrow from '../../components/Eyebrow.astro';
+import PageHeader from '../../components/PageHeader.astro';
 
 const all = (await getCollection('pionnieres')).sort((a, b) => a.data.mois - b.data.mois);
+const monthName = (m: number) => new Intl.DateTimeFormat('fr-FR', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2000, m - 1, 1)));
 ---
 <Base title="Les pionnières du numérique" description="Douze femmes qui ont inventé le numérique : programmeuses, mathématiciennes, chercheuses. Découvrez leurs portraits.">
-  <section class="bg-night px-5 pt-16 pb-20 text-snow sm:px-[6%] sm:pt-24">
-    <div class="mx-auto max-w-[1180px]">
-      <Eyebrow class="text-ice">Les pionnières</Eyebrow>
-      <h1 class="mt-5 max-w-[820px] text-4xl leading-[1.04] sm:text-[64px]">Elles ont inventé le numérique.</h1>
-      <p class="mt-6 max-w-[620px] text-lg text-haze">Chaque mois, ProxyGirl's met en lumière une femme qui a façonné notre monde. Voici les douze portraits de l'année.</p>
-    </div>
-  </section>
-  <section class="on-light bg-paper px-5 py-20 text-navy sm:px-[6%]" aria-label="Portraits">
-    <ul class="mx-auto grid max-w-[1180px] gap-8 sm:grid-cols-2 lg:grid-cols-3">
+  <PageHeader eyebrow="Les pionnières" title="Elles ont inventé le numérique." intro="Chaque mois, ProxyGirl's met en lumière une femme qui a façonné notre monde. Retournez les cartes pour faire connaissance." />
+  <section class="on-light bg-dawn px-5 py-20 text-navy sm:px-[6%] sm:py-28" aria-label="Portraits">
+    <ul class="stagger mx-auto grid max-w-[1180px] gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {all.map((p, i) => (
-        <li>
-          <a href={`/pionnieres/${p.id}/`} class="lift group block h-full overflow-hidden rounded-[28px] bg-snow shadow-[0_20px_50px_rgb(35_46_84/.12)]">
-            <Image src={p.data.image} alt="" width={480} class="aspect-[4/5] w-full object-cover" loading={i < 3 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
-            <div class="flex flex-col gap-2 p-6">
-              <p class="text-[13px] tracking-[.2em] text-plum uppercase">{p.data.years}</p>
-              <h2 class="text-3xl leading-tight">{p.data.name}</h2>
-              <p class="text-soft">{p.data.role}</p>
+        <li class="reveal">
+          <article class="flip-card group h-full" data-flip aria-labelledby={`pc-${p.id}`}>
+            <div class="flip-inner relative aspect-[4/5] w-full">
+              <!-- Recto : portrait -->
+              <div class="flip-face absolute inset-0 overflow-hidden rounded-[28px] bg-navy text-snow shadow-[0_20px_50px_rgb(35_46_84/.18)]">
+                <Image src={p.data.image} alt="" width={520} class="size-full object-cover" loading={i < 3 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+                <div class="absolute inset-0 bg-[linear-gradient(0deg,rgb(27_35_70/.92)_0%,rgb(27_35_70/.3)_45%,transparent_70%)]" aria-hidden="true"></div>
+                <div class="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-6">
+                  <p class="text-[13px] tracking-[.2em] text-ice uppercase">{p.data.years}</p>
+                  <h2 id={`pc-${p.id}`} class="text-3xl leading-tight">{p.data.name}</h2>
+                  <p class="text-haze">{p.data.role}</p>
+                </div>
+                <span class="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-night/60 text-ice backdrop-blur" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" /></svg>
+                </span>
+              </div>
+              <!-- Verso : résumé -->
+              <div class="flip-face flip-back absolute inset-0 flex flex-col gap-4 overflow-hidden rounded-[28px] bg-dusk p-7 text-snow shadow-[0_20px_50px_rgb(35_46_84/.25)]">
+                <div class="flex items-center gap-4">
+                  <Image src={p.data.image} alt="" width={160} class="size-20 shrink-0 rounded-full object-cover ring-2 ring-ice/60" />
+                  <div>
+                    <p class="text-2xl leading-tight">{p.data.name}</p>
+                    <p class="text-[13px] tracking-[.2em] text-mist uppercase">{p.data.years}</p>
+                  </div>
+                </div>
+                <p class="text-lg text-haze">{p.data.bio}</p>
+                <p class="text-[13px] tracking-[.2em] text-ice uppercase">Femme du mois · {monthName(p.data.mois)}</p>
+                <a href={`/pionnieres/${p.id}/`} class="btn btn-ice mt-auto self-start">En savoir plus<span class="sr-only"> sur {p.data.name}</span> <span aria-hidden="true">→</span></a>
+              </div>
             </div>
-          </a>
+          </article>
         </li>
       ))}
     </ul>
   </section>
 </Base>
+
+<style>
+  .flip-inner {
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .flip-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+  .flip-card {
+    perspective: 1400px;
+  }
+  /* Survol (souris), focus clavier sur le lien du verso, ou toucher (classe posée par le script) */
+  @media (hover: hover) {
+    .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+  }
+  .flip-card:focus-within .flip-inner,
+  .flip-card.is-flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+  /* « Réduire les animations » : fondu entre les deux faces, sans rotation */
+  @media (prefers-reduced-motion: reduce) {
+    .flip-inner { transition: none; transform: none !important; }
+    .flip-back { transform: none; opacity: 0; transition: opacity 0.4s ease; }
+    .flip-card:hover .flip-back,
+    .flip-card:focus-within .flip-back,
+    .flip-card.is-flipped .flip-back { opacity: 1; }
+  }
+</style>
+
+<script>
+  // Écrans tactiles : un premier toucher retourne la carte, le lien « En savoir plus » mène au portrait.
+  document.querySelectorAll<HTMLElement>('[data-flip]').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) return;
+      card.classList.toggle('is-flipped');
+    });
+  });
+</script>

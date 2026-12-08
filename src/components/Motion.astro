@@ -1,0 +1,39 @@
+---
+// Déclenche les animations à l'entrée dans l'écran (voir « Apparition au défilement » dans global.css).
+---
+<script>
+  // Fonctionne aussi avec « Réduire les animations » : le CSS ne garde alors que des fondus.
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('motion');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.12 },
+    );
+    document.querySelectorAll('.reveal, [data-inview]').forEach((el) => io.observe(el));
+
+    // Compteurs : <span data-count="24">24</span> défile de 0 à la valeur
+    const counters = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLElement;
+        const end = Number(el.dataset.count);
+        const start = performance.now();
+        const tick = (t: number) => {
+          const p = Math.min(1, (t - start) / 1400);
+          el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        counters.unobserve(el);
+      }
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach((el) => counters.observe(el));
+  }
+</script>
