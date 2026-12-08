@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import Eyebrow from './Eyebrow.astro';
+import { SITE } from '../data/site';
+const ateliers = await getCollection('ateliers');
+const filters = ['Tous', 'Junior', 'Solidarité', 'Carrière', 'Lab'];
+---
+<section id="ateliers" class="grid-lines scroll-mt-6 bg-night px-5 py-24 sm:px-[6%] sm:py-36" aria-labelledby="ateliers-title">
+  <div class="mx-auto max-w-[1180px]" data-catalogue>
+    <div class="reveal mb-10 flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <Eyebrow class="text-mist">04 · Le catalogue</Eyebrow>
+        <h2 id="ateliers-title" class="mt-5 max-w-[760px] text-4xl leading-[1.04] sm:text-[64px]">{ateliers.length} ateliers, chacun en 3 niveaux.</h2>
+      </div>
+      <p class="max-w-[360px] text-haze">Du premier smartphone à son propre assistant IA : chaque atelier s'adapte au niveau du groupe.</p>
+    </div>
+
+    <div role="group" aria-label="Filtrer les ateliers par axe" class="mb-9 flex flex-wrap gap-2.5">
+      {filters.map((f, i) => (
+        <button
+          type="button"
+          data-filter={f}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          class="min-h-11 cursor-pointer rounded-full border border-ice/40 px-5 text-[15px] text-haze transition-colors hover:border-ice aria-pressed:border-ice aria-pressed:bg-ice aria-pressed:text-navy"
+        >{f}</button>
+      ))}
+    </div>
+    <p class="sr-only" aria-live="polite" data-count></p>
+
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {ateliers.map(({ data }) => (
+        <li data-axe={data.axe} class="glass lift flex min-h-[210px] flex-col gap-3 rounded-3xl p-6">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs tracking-[.2em] text-ice uppercase">{data.axe}</span>
+            <span class="rounded-full border border-ice/35 px-2.5 py-1 text-xs text-haze">3 niveaux</span>
+          </div>
+          <h3 class="text-2xl leading-tight">{data.title}</h3>
+          <p class="text-[15px] text-haze/80">{data.line}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <a class="btn btn-ice" href={`mailto:${SITE.email}?subject=Organiser%20un%20atelier`}>Organiser un atelier chez vous <span aria-hidden="true">→</span></a>
+      <p class="text-[15px] text-haze">Écoles, associations, centres sociaux, entreprises.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-catalogue]').forEach((root) => {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-axe]'));
+    const count = root.querySelector<HTMLElement>('[data-count]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let n = 0;
+        cards.forEach((c) => {
+          const show = f === 'Tous' || c.dataset.axe === f;
+          c.hidden = !show;
+          if (show) n++;
+        });
+        if (count) count.textContent = `${n} atelier${n > 1 ? 's' : ''} affiché${n > 1 ? 's' : ''}`;
+      });
+    });
+  });
+</script>

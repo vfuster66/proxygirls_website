@@ -1,0 +1,14 @@
+[
+  { "id": "premiers-pas-securite", "title": "Premiers pas et sécurité en ligne", "axe": "Solidarité", "line": "Les bons réflexes pour naviguer sereinement." },
+  { "id": "smartphone-confiance", "title": "Mon smartphone en confiance", "axe": "Solidarité", "line": "Réglages, applis utiles et protection de ses données." },
+  { "id": "demarches-en-ligne", "title": "Mes démarches en ligne", "axe": "Solidarité", "line": "Impôts, santé, CAF : faire seule, sans stress." },
+  { "id": "reseaux-sociaux", "title": "Réseaux sociaux en sécurité", "axe": "Solidarité", "line": "Partager sans s’exposer, reconnaître le harcèlement." },
+  { "id": "reperer-le-faux", "title": "Repérer le faux", "axe": "Solidarité", "line": "Arnaques, fausses infos et images truquées." },
+  { "id": "ia-au-quotidien", "title": "L’IA au quotidien", "axe": "Solidarité", "line": "Comprendre et utiliser les assistants IA." },
+  { "id": "ia-recherche-emploi", "title": "L’IA pour sa recherche d’emploi", "axe": "Carrière", "line": "CV, lettres et préparation d’entretien avec l’IA." },
+  { "id": "premiere-page-web", "title": "Ma première page web", "axe": "Carrière", "line": "Coder sa première page en HTML et CSS." },
+  { "id": "comment-ia-apprend", "title": "Comment une IA apprend", "axe": "Junior", "line": "Entraîner un petit modèle, comprendre ses biais." },
+  { "id": "premier-jeu", "title": "Coder son premier jeu", "axe": "Junior", "line": "Imaginer et programmer un jeu de A à Z." },
+  { "id": "initiation-cybersecurite", "title": "Initiation à la cybersécurité", "axe": "Junior", "line": "Mots de passe, failles et mini-CTF." },
+  { "id": "assistant-ia", "title": "Créer son assistant IA", "axe": "Lab", "line": "Configurer un assistant utile, et le tester." }
+]

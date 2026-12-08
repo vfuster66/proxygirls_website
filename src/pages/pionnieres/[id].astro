@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('pionnieres')).sort((a, b) => a.data.mois - b.data.mois);
+  return all.map((entry, i) => ({
+    params: { id: entry.id },
+    props: { entry, next: all[(i + 1) % all.length] },
+  }));
+}
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+---
+<Base title={data.name} description={data.description} type="article">
+  <article>
+    <header class="bg-night px-5 pt-14 pb-16 text-snow sm:px-[6%] sm:pt-20">
+      <div class="mx-auto grid max-w-[1180px] items-end gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+        <div>
+          <nav aria-label="Fil d'Ariane" class="mb-8 text-sm text-mist">
+            <a href="/" class="underline-offset-4 hover:underline">Accueil</a>
+            <span aria-hidden="true"> / </span>
+            <a href="/pionnieres/" class="underline-offset-4 hover:underline">Pionnières</a>
+          </nav>
+          <Eyebrow class="text-ice">{data.years} · {data.role}</Eyebrow>
+          <h1 class="mt-5 text-5xl leading-none sm:text-[76px]">{data.name}</h1>
+          <p class="mt-6 max-w-[620px] text-xl text-haze">{data.intro}</p>
+        </div>
+        <Image src={data.image} alt={`Portrait de ${data.name}`} width={720} class="aspect-[4/5] w-full rounded-[28px] object-cover" loading="eager" />
+      </div>
+    </header>
+    <div class="on-light bg-paper px-5 py-16 sm:px-[6%] sm:py-24">
+      <div class="prose-pg mx-auto max-w-[760px]">
+        <Content />
+      </div>
+      <nav aria-label="Portrait suivant" class="mx-auto mt-16 flex max-w-[760px] flex-wrap justify-between gap-4 border-t border-line pt-8">
+        <a href="/pionnieres/" class="btn btn-navy">Toutes les pionnières</a>
+        <a href={`/pionnieres/${next.id}/`} class="text-navy underline underline-offset-4">Suivante : {next.data.name} →</a>
+      </nav>
+    </div>
+  </article>
+</Base>

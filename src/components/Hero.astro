@@ -1,0 +1,64 @@
+---
+import { Image, getImage } from 'astro:assets';
+import hand from '../assets/brand/hand-right.jpg';
+import logoWhite from '../assets/brand/logo-white.png';
+import Eyebrow from './Eyebrow.astro';
+import { SITE } from '../data/site';
+
+const bg = await getImage({ src: hand, format: 'webp', width: 1600, quality: 80 });
+---
+<section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night lg:min-h-[960px]" data-spotlight aria-labelledby="hero-title">
+  <div class="kenburns fade-in absolute inset-0 -z-20 bg-cover bg-[70%_center]" style={`background-image:url(${bg.src})`} aria-hidden="true"></div>
+  <div class="absolute inset-0 -z-10 bg-[linear-gradient(98deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.9)_40%,rgb(35_46_84/.45)_70%,rgb(35_46_84/.2)_100%),linear-gradient(0deg,#1b2346_0%,rgb(27_35_70/0)_26%)] md:bg-[linear-gradient(98deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.9)_34%,rgb(35_46_84/.3)_62%,rgb(35_46_84/0)_78%),linear-gradient(0deg,#1b2346_0%,rgb(27_35_70/0)_26%)]" aria-hidden="true"></div>
+  <div class="spotlight pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <svg class="draw pointer-events-none absolute inset-0 -z-10 hidden h-full w-full md:block" viewBox="0 0 1440 960" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 860 H300 L360 800 H640 L700 860 H900" stroke="#b7eff6" stroke-width="1.2" fill="none" opacity=".5"></path>
+    <path d="M0 900 H200 L250 850 H470" stroke="#b7eff6" stroke-width="1.2" fill="none" opacity=".3"></path>
+    <path d="M1440 120 H1240 L1190 170 H1060" stroke="#b7eff6" stroke-width="1.2" fill="none" opacity=".35"></path>
+    <path d="M26 66 V26 H66 M1414 66 V26 H1374 M26 894 V934 H66 M1414 894 V934 H1374" stroke="#b7eff6" stroke-width="1.6" fill="none" opacity=".6"></path>
+  </svg>
+
+  <div class="relative flex flex-1 flex-col justify-center px-5 pt-32 pb-40 sm:px-[6%] sm:pt-40 lg:max-w-[1000px]">
+    <Eyebrow class="fade-in text-ice">Association · Perpignan · Pyrénées-Orientales</Eyebrow>
+    <Image src={logoWhite} alt="Proxy Girl's" width={480} class="fade-in mt-6 mb-1 -ml-2 h-auto w-full max-w-[300px] sm:max-w-[480px]" loading="eager" />
+    <p class="fade-in mb-8 text-base tracking-[.22em] text-haze uppercase sm:mb-10 sm:text-[22px]">{SITE.slogan}</p>
+    <h1 id="hero-title" class="m-0 text-[44px] leading-[1] tracking-tight sm:text-7xl lg:text-[92px] lg:leading-[.98]">
+      <span class="reveal-line"><span style="animation-delay:.25s">Chaque femme</span></span>
+      <span class="reveal-line"><span style="animation-delay:.4s">a <span class="glow-text">sa place</span> dans</span></span>
+      <span class="reveal-line"><span style="animation-delay:.6s">le numérique.</span></span>
+    </h1>
+    <div class="fade-in mt-10 flex flex-wrap items-center gap-4 sm:mt-12" style="animation-delay:.9s">
+      <a class="btn btn-ice" href={SITE.helloasso}>Rejoindre l'association <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#axes">Découvrir nos actions</a>
+    </div>
+  </div>
+
+  <ul class="fade-in absolute right-5 bottom-8 hidden gap-3 sm:right-[4.5%] md:flex" style="animation-delay:1.2s" aria-label="ProxyGirl's en chiffres">
+    <li class="glass rounded-2xl px-5 py-4"><span class="block text-[34px] leading-none text-ice">4</span><span class="text-xs tracking-[.16em] uppercase">axes d'action</span></li>
+    <li class="glass rounded-2xl px-5 py-4"><span class="block text-[34px] leading-none text-ice">12</span><span class="text-xs tracking-[.16em] uppercase">ateliers</span></li>
+    <li class="glass rounded-2xl px-5 py-4"><span class="block text-[34px] leading-none text-ice">12</span><span class="text-xs tracking-[.16em] uppercase">pionnières</span></li>
+  </ul>
+</section>
+
+<style>
+  .spotlight {
+    background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 60%), rgb(183 239 246 / 0.2), transparent 60%);
+  }
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-spotlight]');
+  const fine = window.matchMedia('(pointer: fine)').matches;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && fine && !calm) {
+    let raf = 0;
+    hero.addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        hero.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+</script>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Mentions légales">
+  <section class="bg-night px-5 pt-16 pb-16 text-snow sm:px-[6%]">
+    <h1 class="mx-auto max-w-[760px] text-5xl leading-none sm:text-6xl">Mentions légales</h1>
+  </section>
+  <div class="on-light bg-paper px-5 py-16 sm:px-[6%]">
+    <div class="prose-pg mx-auto max-w-[760px]">
+      <h2>Éditeur du site</h2>
+      <p>ProxyGirl's, association loi 1901, Perpignan, Occitanie, France.<br />Email : <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <h2>Hébergement</h2>
+      <p>o2switch SAS, Chemin des Pardiaux, 63000 Clermont-Ferrand, France. Site : <a href="https://www.o2switch.fr">o2switch.fr</a></p>
+      <h2>Conception et développement</h2>
+      <p>Site conçu et développé par EVie Dev.</p>
+      <h2>Propriété intellectuelle</h2>
+      <p>L'ensemble des contenus de ce site (textes, images, logo, charte graphique) est la propriété de ProxyGirl's ou de ses partenaires. Toute reproduction sans autorisation préalable est interdite.</p>
+      <h2>Données personnelles</h2>
+      <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression des données vous concernant. Ce site ne collecte aucune donnée via formulaire : les échanges se font par email. Pour exercer vos droits, écrivez à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <h2>Cookies</h2>
+      <p>Ce site n'utilise aucun cookie de suivi ni outil de mesure d'audience.</p>
+      <h2>Liens externes</h2>
+      <p>Le site contient des liens vers des services tiers (HelloAsso, réseaux sociaux). ProxyGirl's n'est pas responsable de leur contenu ni de leurs pratiques en matière de données.</p>
+      <h2>Contact</h2>
+      <p>Pour toute question : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </div>
+</Base>

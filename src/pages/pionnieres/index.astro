@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+
+const all = (await getCollection('pionnieres')).sort((a, b) => a.data.mois - b.data.mois);
+---
+<Base title="Les pionnières du numérique" description="Douze femmes qui ont inventé le numérique : programmeuses, mathématiciennes, chercheuses. Découvrez leurs portraits.">
+  <section class="bg-night px-5 pt-16 pb-20 text-snow sm:px-[6%] sm:pt-24">
+    <div class="mx-auto max-w-[1180px]">
+      <Eyebrow class="text-ice">Les pionnières</Eyebrow>
+      <h1 class="mt-5 max-w-[820px] text-4xl leading-[1.04] sm:text-[64px]">Elles ont inventé le numérique.</h1>
+      <p class="mt-6 max-w-[620px] text-lg text-haze">Chaque mois, ProxyGirl's met en lumière une femme qui a façonné notre monde. Voici les douze portraits de l'année.</p>
+    </div>
+  </section>
+  <section class="on-light bg-paper px-5 py-20 text-navy sm:px-[6%]" aria-label="Portraits">
+    <ul class="mx-auto grid max-w-[1180px] gap-8 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {all.map((p) => (
+        <li>
+          <a href={`/pionnieres/${p.id}/`} class="lift group block h-full overflow-hidden rounded-[28px] bg-snow shadow-[0_20px_50px_rgb(35_46_84/.12)]">
+            <Image src={p.data.image} alt="" width={480} class="aspect-[4/5] w-full object-cover" />
+            <div class="flex flex-col gap-2 p-6">
+              <p class="text-[13px] tracking-[.2em] text-plum uppercase">{p.data.years}</p>
+              <h2 class="text-3xl leading-tight">{p.data.name}</h2>
+              <p class="text-soft">{p.data.role}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

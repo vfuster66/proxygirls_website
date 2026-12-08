@@ -1,0 +1,39 @@
+---
+import { getImage } from 'astro:assets';
+import handLeft from '../assets/brand/hand-left.jpg';
+import Eyebrow from './Eyebrow.astro';
+import { SITE } from '../data/site';
+const bg = await getImage({ src: handLeft, format: 'webp', width: 1600, quality: 80 });
+const options = [
+  { kicker: "Je m'engage", label: 'Adhérer sur HelloAsso', href: SITE.helloasso, strong: true },
+  { kicker: 'Je découvre', label: 'Participer à un atelier', href: `mailto:${SITE.email}?subject=Participer%20%C3%A0%20un%20atelier` },
+  { kicker: 'Je soutiens', label: 'Devenir partenaire', href: `mailto:${SITE.email}?subject=Partenariat` },
+];
+---
+<section id="contact" class="relative isolate scroll-mt-6 overflow-hidden bg-night" aria-labelledby="contact-title">
+  <div class="kenburns absolute inset-0 -z-20 bg-cover bg-[30%_center]" style={`background-image:url(${bg.src})`} aria-hidden="true"></div>
+  <div class="absolute inset-0 -z-10 bg-[linear-gradient(262deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.92)_55%,rgb(35_46_84/.55)_100%),linear-gradient(180deg,#1b2346_0%,rgb(27_35_70/0)_18%)] md:bg-[linear-gradient(262deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.88)_40%,rgb(35_46_84/.2)_66%,rgb(35_46_84/0)_80%),linear-gradient(180deg,#1b2346_0%,rgb(27_35_70/0)_18%)]" aria-hidden="true"></div>
+  <div class="flex justify-end px-5 pt-32 pb-24 sm:px-[6%] sm:pt-40 sm:pb-32">
+    <div class="flex w-full max-w-[640px] flex-col gap-5">
+      <Eyebrow class="reveal text-ice">09 · Nous rejoindre</Eyebrow>
+      <h2 id="contact-title" class="reveal text-5xl leading-[.98] sm:text-[84px]">Tendez la main, <span class="glow-text">on la prend.</span></h2>
+      <ul class="mt-5 flex flex-col gap-3.5">
+        {options.map((o) => (
+          <li class="reveal">
+            <a href={o.href} class:list={['glass lift flex items-center justify-between gap-4 rounded-3xl px-6 py-5 text-snow no-underline sm:px-7 sm:py-6', o.strong && '!border-ice/70 !bg-ice/15']}>
+              <span>
+                <span class:list={['block text-[13px] tracking-[.2em] uppercase', o.strong ? 'text-ice' : 'text-mist']}>{o.kicker}</span>
+                <span class="text-2xl sm:text-[26px]">{o.label}</span>
+              </span>
+              <span class="text-3xl text-ice" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="reveal mt-4 text-haze">
+        <a href={`mailto:${SITE.email}`} class="text-snow underline-offset-4 hover:text-ice">{SITE.email}</a>
+        {SITE.socials.map((s) => <> · <a href={s.href} class="text-haze underline-offset-4 hover:text-ice" rel="noopener">{s.label}</a></>)}
+      </p>
+    </div>
+  </div>
+</section>

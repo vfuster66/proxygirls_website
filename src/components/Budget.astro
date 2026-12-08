@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import badge from '../assets/partners/badge_bp.webp';
+import Eyebrow from './Eyebrow.astro';
+const points = [
+  'Développer des ateliers et des initiations pour les étudiantes et les femmes en reconversion.',
+  "Renforcer l'accompagnement : mentorat, orientation, insertion professionnelle.",
+  'Co-construire avec les partenaires locaux et les entreprises du numérique.',
+];
+---
+<section id="budget" class="on-light bg-[linear-gradient(135deg,#b7eff6_0%,#9dc5d0_45%,#7995ae_100%)] px-5 py-24 text-navy sm:px-[6%] sm:py-32" aria-labelledby="budget-title">
+  <div class="mx-auto grid max-w-[1180px] items-center gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+    <div class="reveal relative justify-self-center">
+      <div class="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgb(255_255_255/.7),rgb(255_255_255/0)_65%)]" aria-hidden="true"></div>
+      <Image src={badge} alt="Badge : ProxyGirl's, lauréate du Budget participatif 2024 de la Région Occitanie" width={380} class="relative block h-auto w-full max-w-[380px] rounded-[28px] bg-white p-6 shadow-[0_30px_70px_rgb(35_46_84/.25)]" />
+    </div>
+    <div class="reveal">
+      <Eyebrow class="text-navy">06 · Budget participatif</Eyebrow>
+      <h2 id="budget-title" class="mt-5 mb-6 text-4xl leading-[1.05] sm:text-[54px]">Lauréate du Budget participatif 2024 de la Région Occitanie.</h2>
+      <p class="mb-7 text-xl">Grâce à vos votes, nous avons pu équiper nos ateliers : ordinateurs et matériel pédagogique, aussi soutenus par le budget participatif étudiant. Ce soutien nous permet de :</p>
+      <ol class="flex flex-col gap-3">
+        {points.map((p, i) => (
+          <li class="flex gap-4 rounded-2xl bg-white/55 px-5 py-4"><span class="text-plum" aria-hidden="true">0{i + 1}</span><span>{p}</span></li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

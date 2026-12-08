@@ -1,0 +1,24 @@
+---
+import Eyebrow from './Eyebrow.astro';
+const dots = Array.from({ length: 100 }, (_, i) => i < 24);
+---
+<section class="px-5 pb-28 sm:px-[6%] sm:pb-36" aria-labelledby="constat-title">
+  <div class="mx-auto grid max-w-[1180px] items-center gap-16 lg:grid-cols-2 lg:gap-24">
+    <div class="reveal">
+      <Eyebrow class="text-mist">02 · Le constat</Eyebrow>
+      <h2 id="constat-title" class="mt-6">
+        <span class="block text-[120px] leading-[.86] text-ice [text-shadow:0_0_60px_rgb(183_239_246/.35)] sm:text-[200px]">24 %</span>
+        <span class="mt-6 block max-w-[480px] text-2xl leading-snug sm:text-[28px]">des personnes qui exercent un métier du numérique en France sont des femmes.</span>
+      </h2>
+      <p class="mt-3 text-[13px] tracking-wider text-mist">Source : Insee, Métiers du numérique, données 2023</p>
+    </div>
+    <div class="reveal grid w-full max-w-[520px] grid-cols-10 gap-2 justify-self-center sm:gap-3" role="img" aria-label="Sur 100 personnes qui travaillent dans le numérique, 24 sont des femmes">
+      {dots.map((on, i) => (
+        <span
+          class:list={['dot-pop aspect-square rounded-full', on ? 'bg-ice shadow-[0_0_14px_rgb(183_239_246/.8)]' : 'bg-steel/30']}
+          style={`animation-delay:${(i * 0.018).toFixed(3)}s`}
+        ></span>
+      ))}
+    </div>
+  </div>
+</section>

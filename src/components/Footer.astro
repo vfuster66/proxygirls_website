@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import logoWhite from '../assets/brand/logo-white.png';
+import { SITE } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="relative border-t border-ice/20 bg-night/90 text-sm text-haze">
+  <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-[6%]">
+    <Image src={logoWhite} alt="ProxyGirl's" width={120} class="h-7 w-auto" />
+    <p class="m-0">
+      © {year} ProxyGirl's · <a href="/mentions-legales/" class="text-haze underline-offset-4 hover:text-ice">Mentions légales</a>
+      · <a href={SITE.espaceBureau} class="inline-flex items-center gap-1.5 text-haze underline-offset-4 hover:text-ice">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Espace bureau</a>
+    </p>
+    <p class="m-0">Site conçu et développé par <a href={SITE.eviedev} class="text-ice underline-offset-4">EVie Dev</a></p>
+  </div>
+</footer>
