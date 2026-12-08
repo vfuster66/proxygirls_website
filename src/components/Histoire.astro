@@ -12,7 +12,7 @@ const founders = [
 ---
 <section id="histoire" class="on-light scroll-mt-6 bg-white px-5 py-24 text-navy sm:px-[6%] sm:py-36" aria-labelledby="histoire-title">
   <div class="mx-auto grid max-w-[1180px] items-center gap-16 lg:grid-cols-2 lg:gap-20">
-    <ul class="grid grid-cols-2 gap-4 sm:gap-5">
+    <ul class="order-2 grid grid-cols-2 gap-4 sm:gap-5 lg:order-1">
       {founders.map((f, i) => (
         <li class:list={['reveal', i === 1 && 'mt-16']}>
           {/* TODO : remplacer par les photos des cofondatrices */}
@@ -22,17 +22,17 @@ const founders = [
         </li>
       ))}
     </ul>
-    <div class="reveal">
+    <div class="reveal order-1 lg:order-2">
       <Eyebrow class="text-plum">08 · Notre histoire</Eyebrow>
       <h2 id="histoire-title" class="mt-5 mb-6 text-4xl leading-[1.05] sm:text-[54px]">D'un aéroport et d'un atelier Apple au code.</h2>
       <p class="mb-4 text-xl text-soft">Nous nous sommes rencontrées à 42 Perpignan, une école sans cours magistraux où l'on apprend en faisant. Après trois ans à travailler ensemble, nous avons fondé l'agence EVie Dev.</p>
       <blockquote class="mt-7 border-l-2 border-mist pl-6 text-2xl leading-snug text-plum sm:text-[28px]">« Le syndrome de l'imposteur, nous l'avons connu. C'est aussi pour cela que ProxyGirl's existe. »</blockquote>
       <p class="mt-10 mb-4 text-[13px] tracking-[.2em] text-plum uppercase">Ils nous accompagnent</p>
       <ul class="flex flex-wrap items-center gap-7">
-        <li><Image src={logo42} alt="42 Perpignan" height={40} class="h-10 w-auto" /></li>
-        <li><Image src={badge} alt="Budget participatif Région Occitanie" height={64} class="h-16 w-auto" /></li>
-        <li><Image src={bpce} alt="BPCE Systèmes d'Information" height={38} class="h-[38px] w-auto" /></li>
-        <li><Image src={webedia} alt="Webedia" height={30} class="h-[30px] w-auto" /></li>
+        <li><Image src={logo42} alt="42 Perpignan" height={96} class="h-12 w-auto" /></li>
+        <li><Image src={badge} alt="Budget participatif Région Occitanie" height={160} class="h-20 w-auto" /></li>
+        <li><Image src={bpce} alt="BPCE Systèmes d'Information" height={88} class="h-11 w-auto rounded-md" /></li>
+        <li><Image src={webedia} alt="Webedia" height={72} class="h-9 w-auto rounded-md" /></li>
       </ul>
     </div>
   </div>

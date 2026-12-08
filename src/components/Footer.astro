@@ -3,15 +3,21 @@ import { Image } from 'astro:assets';
 import logoWhite from '../assets/brand/logo-white.png';
 import { SITE } from '../data/site';
 const year = new Date().getFullYear();
+const hasEvieUrl = SITE.eviedev && SITE.eviedev !== '#';
 ---
-<footer class="relative border-t border-ice/20 bg-night/90 text-sm text-haze">
-  <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-[6%]">
-    <Image src={logoWhite} alt="ProxyGirl's" width={120} class="h-7 w-auto" />
-    <p class="m-0">
-      © {year} ProxyGirl's · <a href="/mentions-legales/" class="text-haze underline-offset-4 hover:text-ice">Mentions légales</a>
-      · <a href={SITE.espaceBureau} class="inline-flex items-center gap-1.5 text-haze underline-offset-4 hover:text-ice">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Espace bureau</a>
-    </p>
-    <p class="m-0">Site conçu et développé par <a href={SITE.eviedev} class="text-ice underline-offset-4">EVie Dev</a></p>
+<footer class="relative border-t border-ice/20 bg-night/90 text-[15px] text-haze">
+  <div class="flex flex-col gap-4 px-5 py-6 sm:px-[6%] md:flex-row md:flex-wrap md:items-center md:justify-between">
+    <Image src={logoWhite} alt="ProxyGirl's" width={120} class="h-7 w-auto self-start md:self-auto" />
+    <ul class="flex flex-wrap items-center gap-x-5 gap-y-1">
+      <li>© {year} ProxyGirl's</li>
+      <li><a href="/mentions-legales/" class="inline-block py-2 text-haze underline underline-offset-4 hover:text-ice">Mentions légales</a></li>
+      <li>
+        <a href={SITE.espaceBureau} class="inline-flex items-center gap-1.5 py-2 text-haze underline underline-offset-4 hover:text-ice">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Espace bureau</a>
+      </li>
+    </ul>
+    <p class="m-0">Site conçu et développé par {hasEvieUrl
+      ? <a href={SITE.eviedev} class="inline-block py-2 text-ice underline underline-offset-4" rel="noopener">EVie Dev</a>
+      : <span class="text-ice">EVie Dev</span>}</p>
   </div>
 </footer>

@@ -24,7 +24,7 @@ const featured = all.find((p) => p.data.mois === month) ?? all[0];
         {all.map((p) => {
           const isFeatured = p.id === featured.id;
           return (
-            <article
+            <div
               id={`pionniere-${p.id}`}
               role="tabpanel"
               aria-labelledby={`thumb-${p.id}`}
@@ -41,11 +41,12 @@ const featured = all.find((p) => p.data.mois === month) ?? all[0];
                 <p class="text-lg text-soft">{p.data.bio}</p>
                 <a href={`/pionnieres/${p.id}/`} class="text-navy underline underline-offset-4">Lire son portrait<span class="sr-only"> : {p.data.name}</span> <span aria-hidden="true">→</span></a>
               </div>
-            </article>
+            </div>
           );
         })}
       </div>
 
+      <div>
       <div role="tablist" aria-label="Choisir une pionnière" class="grid grid-cols-4 gap-3 sm:gap-3.5">
         {all.map((p) => (
           <button
@@ -61,7 +62,8 @@ const featured = all.find((p) => p.data.mois === month) ?? all[0];
             <Image src={p.data.image} alt="" width={160} class="size-full object-cover" />
           </button>
         ))}
-        <a href="/pionnieres/" class="col-span-4 mt-3 text-center text-navy underline underline-offset-4">Toutes les pionnières <span aria-hidden="true">→</span></a>
+      </div>
+        <p class="mt-6 text-center"><a href="/pionnieres/" class="inline-block py-2 text-navy underline underline-offset-4">Toutes les pionnières <span aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </div>

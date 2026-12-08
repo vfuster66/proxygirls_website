@@ -30,9 +30,9 @@ const options = [
           </li>
         ))}
       </ul>
-      <p class="reveal mt-4 text-haze">
-        <a href={`mailto:${SITE.email}`} class="text-snow underline-offset-4 hover:text-ice">{SITE.email}</a>
-        {SITE.socials.map((s) => <> · <a href={s.href} class="text-haze underline-offset-4 hover:text-ice" rel="noopener">{s.label}</a></>)}
+      <p class="reveal mt-4 flex flex-wrap items-center gap-x-2 text-haze">
+        <a href={`mailto:${SITE.email}`} class="inline-block py-2 text-snow underline underline-offset-4 hover:text-ice">{SITE.email}</a>
+        {SITE.socials.map((s) => <><span aria-hidden="true">·</span><a href={s.href} class="inline-block py-2 text-haze underline-offset-4 hover:text-ice hover:underline" rel="noopener">{s.label}</a></>)}
       </p>
     </div>
   </div>

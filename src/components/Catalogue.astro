@@ -29,20 +29,20 @@ const filters = ['Tous', 'Junior', 'Solidarité', 'Carrière', 'Lab'];
 
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {ateliers.map(({ data }) => (
-        <li data-axe={data.axe} class="glass lift flex min-h-[210px] flex-col gap-3 rounded-3xl p-6">
+        <li data-axe={data.axe} class="glass lift flex flex-col sm:min-h-[210px] gap-3 rounded-3xl p-6">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs tracking-[.2em] text-ice uppercase">{data.axe}</span>
-            <span class="rounded-full border border-ice/35 px-2.5 py-1 text-xs text-haze">3 niveaux</span>
+            <span class="rounded-full border border-ice/35 px-2.5 py-1 text-[13px] text-haze">3 niveaux</span>
           </div>
           <h3 class="text-2xl leading-tight">{data.title}</h3>
-          <p class="text-[15px] text-haze/80">{data.line}</p>
+          <p class="text-[17px] leading-snug text-haze">{data.line}</p>
         </li>
       ))}
     </ul>
 
     <div class="mt-10 flex flex-wrap items-center gap-4">
       <a class="btn btn-ice" href={`mailto:${SITE.email}?subject=Organiser%20un%20atelier`}>Organiser un atelier chez vous <span aria-hidden="true">→</span></a>
-      <p class="text-[15px] text-haze">Écoles, associations, centres sociaux, entreprises.</p>
+      <p class="text-[17px] text-haze">Écoles, associations, centres sociaux, entreprises.</p>
     </div>
   </div>
 </section>

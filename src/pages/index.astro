@@ -11,8 +11,23 @@ import Budget from '../components/Budget.astro';
 import Pionnieres from '../components/Pionnieres.astro';
 import Histoire from '../components/Histoire.astro';
 import Rejoindre from '../components/Rejoindre.astro';
+import { SITE } from '../data/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: "ProxyGirl's",
+  alternateName: SITE.slogan,
+  description: SITE.description,
+  url: 'https://www.proxygirls.fr/',
+  logo: new URL('/og-image.png', Astro.site).href,
+  email: SITE.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Perpignan', addressRegion: 'Occitanie', addressCountry: 'FR' },
+  areaServed: 'Pyrénées-Orientales',
+  sameAs: [...SITE.socials.map((s) => s.href), SITE.helloasso],
+};
 ---
-<Base overlayHeader>
+<Base overlayHeader jsonLd={jsonLd}>
   <Hero />
   <Ribbon />
   <Manifeste />

@@ -10,6 +10,8 @@ interface Props {
   image?: string;
   overlayHeader?: boolean;
   type?: 'website' | 'article';
+  imageAlt?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 const {
   title,
@@ -17,6 +19,8 @@ const {
   image = '/og-image.png',
   overlayHeader = false,
   type = 'website',
+  imageAlt = "ProxyGirl's · Le numérique accessible à toutes",
+  jsonLd,
 } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.slogan}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -41,7 +45,9 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class="min-h-dvh">
     <a href="#contenu" class="sr-only z-50 rounded-full bg-ice px-5 py-3 text-navy focus:not-sr-only focus:fixed focus:top-4 focus:left-4">Aller au contenu</a>
