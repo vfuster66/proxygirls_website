@@ -31,11 +31,8 @@ Chaque pionnière a un champ `mois` (1 à 12) : c'est la « femme du mois » aff
 
 ## Déploiement sur o2switch
 
-Le déploiement se fait par FTPS depuis GitHub Actions (`.github/workflows/deploy.yml`) :
-
-- à chaque push sur `main` ;
-- le 1er de chaque mois à 5 h UTC (femme du mois) ;
-- à la demande, depuis l'onglet Actions.
+Le déploiement se fait par FTPS depuis GitHub Actions (`.github/workflows/deploy.yml`).
+Pour l'instant il ne se lance qu'à la main, depuis l'onglet Actions. Le déploiement à chaque push sur `main` et la reconstruction du 1er du mois (femme du mois) sont prêts mais commentés dans le workflow.
 
 Secrets à créer dans GitHub (Settings > Secrets and variables > Actions) :
 
