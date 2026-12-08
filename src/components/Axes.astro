@@ -72,6 +72,10 @@ import { AXES } from '../data/site';
     };
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => select(tab));
+      // À la souris, le survol suffit à changer de carte (au toucher, on garde le clic).
+      tab.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') select(tab);
+      });
       tab.addEventListener('keydown', (e) => {
         const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
         if (e.key in keys) {
