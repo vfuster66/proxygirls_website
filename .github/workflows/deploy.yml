@@ -8,13 +8,13 @@
 
 name: Déploiement o2switch
 
-# Déploiement automatique désactivé pour l'instant : lancement manuel uniquement.
-# Pour le réactiver, décommenter push et schedule.
+# Déploiement automatique à chaque push sur main et le 1er de chaque mois à 6 h (heure de Paris en hiver).
+# Lancement manuel possible depuis l'onglet Actions.
 on:
-  # push:
-  #   branches: [main]
-  # schedule:
-  #   - cron: '0 5 1 * *'
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 5 1 * *'
   workflow_dispatch:
 
 concurrency:
