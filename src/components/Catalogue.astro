@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Eyebrow from './Eyebrow.astro';
-import { SITE } from '../data/site';
 const ateliers = await getCollection('ateliers');
 const filters = ['Tous', 'Junior', 'Solidarité', 'Carrière', 'Lab'];
 ---
@@ -41,7 +40,7 @@ const filters = ['Tous', 'Junior', 'Solidarité', 'Carrière', 'Lab'];
     </ul>
 
     <div class="mt-10 flex flex-wrap items-center gap-4">
-      <a class="btn btn-ice" href={`mailto:${SITE.email}?subject=Organiser%20un%20atelier`}>Organiser un atelier chez vous <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ice" href="/?sujet=organiser#contact">Organiser un atelier chez vous <span aria-hidden="true">→</span></a>
       <p class="text-[17px] text-haze">Écoles, associations, centres sociaux, entreprises.</p>
     </div>
   </div>

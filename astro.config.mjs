@@ -7,5 +7,6 @@ export default defineConfig({
   site: 'https://www.proxygirls.fr',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
-  vite: { plugins: [tailwindcss()] },
+  // Scripts toujours en fichiers externes : permet une CSP stricte (script-src 'self', sans 'unsafe-inline').
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });

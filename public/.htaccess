@@ -1,7 +1,25 @@
 # ProxyGirl's · o2switch (Apache)
-Options -Indexes
+Options -Indexes -MultiViews
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+ServerSignature Off
+
+# Fichiers cachés (.git, .env…) et fichiers sensibles : jamais servis
+<FilesMatch "(^\.|\.(env|ini|log|sh|sql|bak|swp|md|json|lock|ya?ml)$|~$)">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.(?!well-known/)
+
+# Le seul script PHP autorisé est le formulaire de contact
+<FilesMatch "\.php$">
+  Require all denied
+</FilesMatch>
+<Files "contact.php">
+  Require all granted
+  <LimitExcept POST>
+    Require all denied
+  </LimitExcept>
+</Files>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -20,10 +38,14 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set X-Content-Type-Options "nosniff"
-  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Frame-Options "DENY"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
 
   # Cache : assets versionnés d'Astro = 1 an, HTML = revalidation
   <FilesMatch "\.(js|css|woff2|webp|avif|png|jpg|jpeg|svg|ico)$">

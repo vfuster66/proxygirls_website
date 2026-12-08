@@ -237,3 +237,19 @@
 @keyframes pg-travel { 0% { left: 0; opacity: 0; } 8%, 92% { opacity: 1; } 100% { left: calc(100% - 11px); opacity: 0; } }
 @keyframes pg-draw { to { stroke-dashoffset: 0; } }
 @keyframes pg-marquee { to { transform: translateX(-50%); } }
+
+/* Mains robotiques : en plein cadre sur mobile, réduites et fondues dans le décor sur grand écran */
+@media (min-width: 1024px) {
+  .hand-bg {
+    background-size: auto 82%;
+    background-repeat: no-repeat;
+  }
+  .hand-right {
+    background-position: right -4% center;
+    mask-image: radial-gradient(ellipse 48% 46% at 74% 50%, #000 58%, transparent 100%);
+  }
+  .hand-left {
+    background-position: left -4% center;
+    mask-image: radial-gradient(ellipse 48% 46% at 26% 50%, #000 58%, transparent 100%);
+  }
+}

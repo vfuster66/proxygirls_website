@@ -7,8 +7,8 @@ import { SITE } from '../data/site';
 
 const bg = await getImage({ src: hand, format: 'webp', width: 1600, quality: 80 });
 ---
-<section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night lg:min-h-[960px]" data-spotlight aria-labelledby="hero-title">
-  <div class="kenburns fade-in absolute inset-0 -z-20 bg-cover bg-[70%_center]" style={`background-image:url(${bg.src})`} aria-hidden="true"></div>
+<section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night lg:min-h-[640px]" data-spotlight aria-labelledby="hero-title">
+  <div class="hand-bg hand-right kenburns fade-in absolute inset-0 -z-20 bg-cover bg-[70%_center]" style={`background-image:url(${bg.src})`} aria-hidden="true"></div>
   <div class="absolute inset-0 -z-10 bg-[linear-gradient(98deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.9)_40%,rgb(35_46_84/.45)_70%,rgb(35_46_84/.2)_100%),linear-gradient(0deg,#1b2346_0%,rgb(27_35_70/0)_26%)] md:bg-[linear-gradient(98deg,rgb(27_35_70/.98)_0%,rgb(27_35_70/.9)_34%,rgb(35_46_84/.3)_62%,rgb(35_46_84/0)_78%),linear-gradient(0deg,#1b2346_0%,rgb(27_35_70/0)_26%)]" aria-hidden="true"></div>
   <div class="spotlight pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
   <svg class="draw pointer-events-none absolute inset-0 -z-10 hidden h-full w-full md:block" viewBox="0 0 1440 960" preserveAspectRatio="none" aria-hidden="true">
@@ -18,16 +18,16 @@ const bg = await getImage({ src: hand, format: 'webp', width: 1600, quality: 80 
     <path d="M26 66 V26 H66 M1414 66 V26 H1374 M26 894 V934 H66 M1414 894 V934 H1374" stroke="#b7eff6" stroke-width="1.6" fill="none" opacity=".6"></path>
   </svg>
 
-  <div class="relative flex flex-1 flex-col justify-center px-5 pt-32 pb-40 sm:px-[6%] sm:pt-40 lg:max-w-[1000px]">
+  <div class="relative flex flex-1 flex-col justify-center px-5 pt-28 pb-20 sm:px-[6%] sm:pt-36 md:pb-32 lg:max-w-[1000px] lg:pt-[max(7rem,14vh)] lg:pb-[max(6rem,13vh)]">
     <Eyebrow class="fade-in text-ice">Association · Perpignan · Pyrénées-Orientales</Eyebrow>
-    <Image src={logoWhite} alt="Proxy Girl's" width={480} class="fade-in mt-6 mb-1 -ml-2 h-auto w-full max-w-[300px] sm:max-w-[480px]" loading="eager" />
-    <p class="fade-in mb-8 text-base tracking-[.22em] text-haze uppercase sm:mb-10 sm:text-[22px]">{SITE.slogan}</p>
-    <h1 id="hero-title" class="m-0 text-[44px] leading-[1] tracking-tight sm:text-7xl lg:text-[92px] lg:leading-[.98]">
+    <Image src={logoWhite} alt="Proxy Girl's" width={480} class="fade-in mt-6 mb-1 -ml-2 h-auto w-full max-w-[300px] sm:max-w-[420px] lg:max-w-[min(480px,44vh)]" loading="eager" />
+    <p class="fade-in mb-8 text-base tracking-[.22em] text-haze uppercase sm:mb-10 sm:text-[22px] lg:mb-[min(2.5rem,4vh)] lg:text-[min(22px,2.6vh)]">{SITE.slogan}</p>
+    <h1 id="hero-title" class="m-0 text-[44px] leading-[1] tracking-tight sm:text-7xl lg:text-[clamp(56px,10vh,92px)] lg:leading-[.98]">
       <span class="reveal-line"><span style="animation-delay:.25s">Chaque femme</span></span>
       <span class="reveal-line"><span style="animation-delay:.4s">a <span class="glow-text">sa place</span> dans</span></span>
       <span class="reveal-line"><span style="animation-delay:.6s">le numérique.</span></span>
     </h1>
-    <div class="fade-in mt-10 flex flex-wrap items-center gap-4 sm:mt-12" style="animation-delay:.9s">
+    <div class="fade-in mt-10 flex flex-wrap items-center gap-4 sm:mt-12 lg:mt-[min(3rem,5vh)]" style="animation-delay:.9s">
       <a class="btn btn-ice" href={SITE.helloasso}>Rejoindre l'association <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="#axes">Découvrir nos actions</a>
     </div>
